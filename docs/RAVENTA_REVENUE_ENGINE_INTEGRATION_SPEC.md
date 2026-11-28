@@ -472,3 +472,39 @@ At the time this specification is authored:
 - Existing application capabilities must be audited before code changes; do not infer implementation from catalogue entries or prior design documents.
 
 **Definition of done:** RAVENTA capabilities are available through the correct five app boundaries, the complete lead-to-delivery workflow passes exact-SHA integration and authorization tests, ARIANA is the sole financial source of truth, DANA reports grounded data, and a controlled pilot demonstrates customer acceptance and reconciled real receipts before any claim of revenue readiness.
+
+
+## 17. Repository reality audit — 2026-11-28
+
+This section records the repositories found during the first implementation audit. It prevents the design from being mistaken for a deployed integration and prevents changes being made to empty or placeholder repositories.
+
+| Application | Repository / source location | Main head inspected | Observed source reality | RAVENTA implementation implication |
+|---|---|---|---|---|
+| DANA | `gavad54/zelmira-one-` (VAYRO monorepo) | Architecture PR #65 head: `d330354613b7b9f9761b675a182216df80d88a6a`; main baseline: `527db3a8051c3eef15c974c43ded4b6e755a75b3` | DANA API routes and prompt-studio foundations exist in the VAYRO source tree. PR #65 aligns the five-app catalog but is still open/unmerged. | Implement DANA reporting/orchestration only after the five-app architecture baseline is accepted. DANA must consume source-app APIs/events; it must not write finance or sales source records. |
+| ARIA | `gavad54/aria-android` | `0415e32ecaebcaa71d7d8753963a9eddcfbbeb69` | Current repository contains a Persian RTL web prototype and Android build workflows. Its own README says the complete Android source archive is not imported and Android build/device verification is blocked. Its 639-module runtime audit reports 0 handlers completing real domain execution and five adapters as interface-only. | Treat AI AUDIT and ACADEMY content as proposed workflows until implemented and tested. Do not treat the 639 registry entries or planned modules as live services. The small `aria-app` repository and empty `aria-app-1293` repository are not substitutes for this active source. |
+| ARIANA | `gavad54/ARIANA` (private) | `4f042b0a04a5d855f437fac26078b7c605ae1f81` | Main README says the repository is being initialized from a verified v0.38 standalone bootstrap and directs readers to an incoming engineering branch/PR for full source, migrations, Android assets and tests. Main currently contains only the README. | ARIANA is the required financial system of record, but its current main branch is not enough to implement or verify the RAVENTA finance connector. Inspect and reconcile its incoming PR before writing any finance integration. No ledger logic may be copied into another app. |
+| LEADORA | `gavad54/LEADORA` | `7bfebf39766cc5fbdf135489eb0d6127f6ae4e2c` | Separate FastAPI/Python + SQLite application with its own Android wrapper and substantial sales/distribution/finance code. Its integration-boundary decision explicitly prohibits shared database, Prisma models, SQL access or shared sessions with VAYRO. | Reuse LEADORA-owned CRM/sales workflows through a separately versioned, consented API only. The VAYRO integration must not import LEADORA tables or share its SQLite file. |
+| ARMIN MARKET | `gavad54/Armin_market` | `79176682f8daedb7a5f9ea8d55ec349f5aea9fc5` | Kotlin/Jetpack Compose Android starter. README says current app has sample local search and a mock navigation bar; no production backend, accounts, database, seller management, orders or payments are connected. | Expert listings/matching required by RAVENTA need a real server/API, ownership and moderation controls before any live marketplace workflow. Do not route real orders or commissions into the current Android shell. |
+
+### 17.1 Mandatory dependency order
+
+1. Review and accept the five-app VAYRO architecture PR #65; it is currently open and unmerged. Do not build RAVENTA capabilities against the superseded eleven-product assumptions.
+2. Audit the actual ARIANA incoming engineering branch/PR and confirm its schema, financial invariants, authorization, tests and current merge base.
+3. Complete an API/security capability audit of ARIA, LEADORA and ARMIN MARKET. Record exact endpoint, auth mechanism, data owner, status, tests and gaps for every proposed connector.
+4. Establish a versioned cross-app integration contract and service identity design. No shared database, human session reuse or broad service credential.
+5. Implement the first end-to-end lead → discovery → proposal → approved order → delivery acceptance flow using sandbox/test data.
+6. Add the ARIANA billing-request adapter only after ARIANA's source branch and financial API are independently verified.
+7. Add DANA aggregate reporting after each source system exposes verified, permission-filtered data.
+8. Run exact-SHA unit, integration, negative-authorization, tenant-isolation, idempotency, event-replay and RTL/mobile acceptance tests.
+
+### 17.2 Current hard blockers
+
+- The architecture PR #65 has not merged, so the five-app architecture is not yet the canonical main-branch implementation.
+- No standalone DANA repository was found in the connected GitHub account; DANA currently appears in the VAYRO monorepo.
+- ARIANA main is README-only at the inspected head; its incoming full-source PR must be identified and audited.
+- ARIA runtime capability execution is not demonstrated by its registry; the latest inspected runtime audit reports zero completed domain handlers.
+- ARMIN MARKET is an Android shell without a connected commercial backend.
+- The five apps do not yet have a verified, shared RAVENTA service-to-service integration layer.
+- No real RAVENTA customer, paid order, receipt, refund, commission or support-retainer evidence was found in this audit.
+
+These blockers mean the correct next deliverable is a repository-specific implementation plan and contract/test matrix, not a claim that the revenue engine is live. Each implementation PR must target the correct app repository and preserve that app's independent database, deployment, identity and release gates.
