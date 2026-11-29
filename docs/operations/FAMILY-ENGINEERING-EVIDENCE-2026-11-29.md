@@ -1,0 +1,125 @@
+# VAYRO family engineering evidence — 2026-11-29
+
+**Snapshot time:** 2026-11-29, approximately 13:37 Asia/Tehran  
+**Scope:** read-only inspection of GitHub PRs/Actions, Railway environments and HTTP metrics, and Supabase VAYRO-CORE.  
+**Safety boundary:** no production deploy, merge, DNS change, secret read/write, Railway config commit, Supabase write/DDL/migration/grant/policy change, or payment action was performed. The only repository write for this snapshot is this documentation file on a development branch.
+
+## 1. Repository and PR state
+
+### VAYRO — PR #47
+
+- URL: https://github.com/gavad54/zelmira-one-/pull/47
+- State: **closed / merged** on 2026-11-26 08:15:28 UTC. This merge occurred before this run.
+- Base: `main`; head: `upgrade/full-independent-product-family-modules-2026-11-20`.
+- Head SHA: `479f144962ce16c98ce22d44b84bc5005d964652`.
+- Merge commit: `20e65253e45cbd43a5e64967745d453a6262e743`.
+- PR scope: 76 files; +7,783 / -119.
+- Exact-head checks: VAYRO CI run `45760049320` PASS; CodeQL `45760049533` PASS; npm lockfile validation `45760049224` PASS.
+- These checks are attached to the PR head SHA above; they are not a claim that the merge commit or live deployment has been independently re-tested.
+- New development includes durable Goal/Epic/Feature planning, recurring schedule records/materialization, agent registry, schedule worker, and isolated PostgreSQL role/recovery tests. The code is not proof of a deployed autonomous runtime.
+
+### VAYRO — PR #48 (additional open security PR)
+
+- URL: https://github.com/gavad54/zelmira-one-/pull/48
+- State: **open / Draft / not merged**; GitHub currently reports `mergeable=false`.
+- Head SHA: `1d933290ae34def21f78ce265d5261727bfd8017`; head branch `security/effect-redos-patch-2026-11-20`.
+- Against current `main` SHA `527db3a8051c3eef15c974c43ded4b6e755a75b3`, compare reports **3 commits ahead / 9 behind / diverged**. Do not merge until the branch is reconciled and re-tested on its new exact SHA.
+- Exact-head VAYRO CI `44798525138`, CodeQL `44798525075`, and lockfile validation `44798525417` all PASS. The checks do not resolve the current branch divergence.
+
+### ARIA — PR #3
+
+- URL: https://github.com/gavad54/aria-android/pull/3
+- State: **open / Draft / not merged**.
+- Base: `engineering/aria-functional-redesign-2026-11-19`; head: `engineering/aria-preserve-all-capabilities-2026-11-19`.
+- Head SHA: `41cd4770e6f9ea8eacda42b2798768d72aedd021`; 356 changed files.
+- Exact-head ARIA CI `46190205993` PASS; web catalog CI `46190206052` PASS; CodeQL `46190205987` PASS. ARIA CI includes `npm audit --omit=dev --audit-level=moderate`.
+- The PR preserves the canonical module/lineage inventories. The 191 adapter requirements remain unmapped, inactive and not approved; do not activate a provider without owner/provider selection and sandbox/E2E evidence.
+- **Archive verification performed in this run:** two Library copies of `ARIA_32_RUNTIME_FIXES_RELEASE_READINESS_SOURCE.zip` matched the PR's expected SHA-256 `6ebe65d8058ef83c9b8a0845054dd4fd01068cf249cdf29492d8fa6d451e0be9`; ZIP integrity passed. The verified archive contains 458 files. Static checks passed: project manifest, 639-module/three-registry parity, no-loss digest `ac34bf27ba9916b0a2dfd5b52a63b32474306203a35719af1435b77bced08768`, bounded API executor (4 workers / 128 queue), and Java syntax parsing.
+- This is static/source evidence only. The archive has **not** been imported into the canonical repository in this run; no Android APK/AAB build, signing, install, device test or UAT was performed. Several older duplicate Library ZIPs have different hashes; only the copies matching the PR checksum were treated as the candidate.
+
+### ARIANA — PR #1
+
+- URL: https://github.com/gavad54/ARIANA/pull/1
+- State: **open / Draft / not merged**.
+- Base: `main`; head: `engineering/ariana-v0.38-standalone-bootstrap`.
+- Head SHA: `f1983d9e03dbd9925789c0dd642e2183ec7de7fb`; 13 changed files.
+- Exact-head ARIANA CI `46133513036` PASS; CodeQL `46133513092` PASS. CI runs nine focused JWT configuration tests plus `pip-audit`; it does not yet run the full application archive suite.
+- **Archive verification performed in this run:** `ARIYANA_v0.45_COMMERCIAL_HARDENED.zip`, 410,814 bytes, SHA-256 `5505e312312d4518d08c4b1bdac06746db5ee3c8c7f4b0b7b14b27fc2eb18516`, matched its separate checksum; ZIP integrity passed; 246 files extracted; full archive tests: **121 passed, 1 skipped**; Python compile and JavaScript syntax checks passed.
+- The archive is not imported into the canonical repository. Preserve the current PR's hardened `backend/app/auth/settings.py` and `security.py`: the archive's legacy auth file contains a fixed development-secret fallback and must not overwrite the current no-fixed-fallback / production-required / ephemeral-development implementation.
+- Archive test success does not prove PostgreSQL/RLS, tenant isolation, migrations on a live DB, Android signing, external tax/payment integrations, backup/restore or UAT.
+
+### LEADORA — PR #54
+
+- URL: https://github.com/gavad54/LEADORA/pull/54
+- State: **open / Draft / not merged**.
+- Base: `main`; head: `fix/disable-participation-contracts-2026-11-20`.
+- Head SHA: `a45c750ecda9579ef0a31c4fb50e95bafd31c0e8`; 13 changed files.
+- Exact-head LEADORA CI `45621207271` PASS; regression/security tests `45621207228` PASS; Android debug test APK job `45621207111` PASS; CodeQL `45621207311` PASS. The two Python workflows include `pip-audit`; the recorded suite has 102 tests.
+- Debug APK compilation is not commercial signing or real-device UAT. The application still needs live runtime parity, tenant isolation, backup/restore and owner acceptance.
+
+### ARMIN MARKET — PR #2
+
+- URL: https://github.com/gavad54/Armin_market/pull/2
+- State: **open / Draft / not merged**.
+- Base: `main`; head: `architecture/market-intelligence-integration-2026-11-19`.
+- Head SHA: `0aec0115b09a7c04559117f60c7f5cb3ab15b160`; 12 changed files.
+- Exact-head Android APK Build run `46132816135`: the `build` job PASS, but `dependency-review` FAIL. The job log says Dependency Review is unsupported because GitHub Dependency Graph is disabled. CodeQL `46132816158` PASS.
+- This is a repository-setting blocker, not evidence that a package vulnerability was found. **WAITING_FOR_OWNER:** enable Dependency Graph in repository security settings, then rerun Dependency Review. No setting was changed.
+- The APK is a debug build; the current product source remains an offline/demo UI without a verified live marketplace backend, order lifecycle or real-device UAT.
+
+## 2. Railway — read-only snapshot
+
+Only two Railway projects were returned:
+
+- `ARIA Web` — project ID `c936dddd-5aa7-46d9-bd04-aa77f2164586`.
+- `LEADORA` — project ID `806faa38-6cdd-4a6a-bad4-0e94cf6070fa`.
+
+There is **no dedicated VAYRO Railway project** in the accessible project list.
+
+### ARIA Web / VAYRO service
+
+- Production service is configured from `gavad54/zelmira-one-`, branch `main`; one replica configured, but runtime status is **offline** and no active deployment is reported.
+- Latest retained failed deployment is `6354aa02-a334-4457-a46d-5f41188845a5`, failure stage `HEALTHCHECK`; no successful active deployment is evidenced. The service has domain `vayro-production.up.railway.app`, no mounted volume and no bucket.
+- A staged, unapplied patch `b9d85124-4dfe-42fe-8fe2-136f239987b0` contains three changes creating another VAYRO service from branch `brand/vayro-name-only`, commit `6602c54eea9312589129b79304c38e25c9d338c4`. It remains **STAGED**, not live. It was not accepted or deployed.
+
+### LEADORA project
+
+- A second service named `VAYRO` is configured from `security/mfa-session-endpoint-gates`; its latest retained failure is a build-image failure on commit `0b7d70d420371e670e9082cfdba573241749b172`. The build log reports `AUTH_DATABASE_URL is required in production`. It has no service domain and no volume.
+- `leadora-web` is configured from `gavad54/LEADORA`, branch `main`, source commit `7d92398a8e8e9b457fdfbf5f4dd1b75250506df7`; it is **offline**, has no active deployment, and has a live 500 MB volume mounted at `/data`.
+- Both VAYRO service copies and the LEADORA web service report offline/no active deployment. The environment summary's zero issue count is not evidence of healthy runtime when no active deployment exists.
+- HTTP metrics returned zero samples/requests in the inspected 24-hour windows. Direct public endpoint checks were inaccessible through the available web reader, so HTTP health is **UNVERIFIED**. Webhook lists were empty; monitor listing was unavailable because Railway Automations was not enabled for this connection.
+
+No Railway staged patch was committed, no variables or secrets were read, and no deployment/restart/configuration change was made.
+
+## 3. Supabase VAYRO-CORE — read-only snapshot
+
+Project `wdqhdnhpgxhmmfeyxwxr` is `ACTIVE_HEALTHY`, PostgreSQL `17.11.0.018`, region `eu-central-1`.
+
+- Supabase migration history returned **zero applied migrations**.
+- The inspected application schema has **11 public tables**, all with RLS enabled and all with zero rows.
+- A read-only `pg_policies` query returned **zero public RLS policies**; Security Advisor reports 11 `rls_enabled_no_policy` findings.
+- No `vayro_*` runtime roles were found. The inspected role list contained `anon`, `authenticated` and `service_role`; the public table-grant view returned only `postgres` grants.
+- Performance Advisor reports 10 unused indexes; with the inspected application tables empty, this is not a reason to drop indexes. Health Advisor returned no findings.
+- RLS enabled with no policies is not evidence of tenant-safe application access. The live catalog, role/grant/policy baseline and repository schema remain unreconciled.
+
+All Supabase operations in this run were read-only SELECT/metadata/advisor calls. No SQL write, DDL, migration, grant, policy or data change was executed.
+
+## 4. Product-family boundaries and runtime truth
+
+- DANA remains an internal VAYRO command/coordination capability, not an independent product.
+- Independent repositories remain ARIA, ARIANA, LEADORA and ARMIN MARKET. Their PRs are still Draft/open and their release gates are not closed.
+- The VAYRO product directory still preserves ARVAND, CHARSU, GANJINEH, NEGAH, SEPEHR, NAMA and PAYAM: six are marked planned; NEGAH is a prototype requiring service connection. None is represented here as an independently deployed product.
+- ARIA remains without accounting/ERP; ARIANA owns accounting/ERP/tax; LEADORA owns distribution operations.
+- VAYRO repository code contains task/goal/schedule/agent-worker implementations and isolated tests, but no evidence was found for a dedicated deployed VAYRO worker/scheduler service, real heartbeat/lease operation, OS-process restart drill, live recurring schedule E2E, encrypted off-site backup or isolated restore. The SQL restart-recovery test simulates lease expiry in disposable PostgreSQL; it is not a real process restart.
+- Therefore this ChatGPT run and its daily cadence must not be described as a permanent independent Worker or uninterrupted autonomous runtime.
+
+## 5. WAITING_FOR_OWNER / blocked work
+
+1. **VAYRO hosting:** approve a dedicated VAYRO project/service and the intended worker service; review the existing staged Railway patch before any commit/deploy.
+2. **VAYRO-CORE:** approve a reviewed baseline/migration plan, least-privilege roles/grants and tenant RLS policies only after backup/restore rehearsal; no live DB changes are authorized by this snapshot.
+3. **ARMIN MARKET:** enable GitHub Dependency Graph, then rerun Dependency Review.
+4. **ARIA adapters:** select/approve providers, regions and data boundaries before any adapter activation.
+5. **ARIANA and ARIA source imports:** source archives and hashes are now verified, but they have not been imported. A controlled binary/tree transfer into the development branches and exact-head CI is still required; do not overwrite ARIANA's hardened auth files.
+6. **LEADORA runtime:** resolve the protected production database credential/configuration and prove staging/runtime health, backup/restore and device UAT before release.
+
+**Final state:** engineering evidence is improved and stored; production, commercial release and independent autonomous runtime remain **BLOCKED / NOT VERIFIED**. No progress percentage is asserted.
