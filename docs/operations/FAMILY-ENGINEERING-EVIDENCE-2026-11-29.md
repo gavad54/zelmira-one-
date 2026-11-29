@@ -24,6 +24,7 @@
 - State: **open / Draft / not merged**; GitHub currently reports `mergeable=false`.
 - Head SHA: `1d933290ae34def21f78ce265d5261727bfd8017`; head branch `security/effect-redos-patch-2026-11-20`.
 - Against current `main` SHA `527db3a8051c3eef15c974c43ded4b6e755a75b3`, compare reports **3 commits ahead / 9 behind / diverged**. Do not merge until the branch is reconciled and re-tested on its new exact SHA.
+- Current `main` already pins `effect` to `3.22.1` in both `package.json` and `package-lock.json`; the advisory threshold recorded in PR #48 is patched at `3.22.1`, and PR #47's exact-head CI (including `npm audit`) passed. PR #48's `3.22.2` override may therefore be superseded/redundant. **WAITING_FOR_OWNER:** decide whether to close it or retain the additional patch-level update; no automatic rebase or close was performed.
 - Exact-head VAYRO CI `44798525138`, CodeQL `44798525075`, and lockfile validation `44798525417` all PASS. The checks do not resolve the current branch divergence.
 
 ### ARIA — PR #3
