@@ -248,7 +248,7 @@ The worker-shutdown branch now also contains the same patched `cross-spawn@7.1.2
 
 - PR #78 current head: `d6ae6fbe306b55963930b727101c4807c3e41054`.
 - New exact-head VAYRO CI run: `46629169626` — **IN_PROGRESS** at this snapshot; dependency installation is still running.
-- New lockfile validation run: `46629169532` — **IN_PROGRESS**.
+- New lockfile validation run: `46629169532` — **PASS**.
 - New CodeQL run: `46629169489` — **IN_PROGRESS**.
 
 The standalone security PR #79 remains open/Draft as the isolated lockfile remediation. PR #78 remains open/Draft; no merge or deployment was performed.
