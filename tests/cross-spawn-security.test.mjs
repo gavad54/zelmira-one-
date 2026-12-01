@@ -4,6 +4,8 @@ import test from "node:test";
 
 const lock = JSON.parse(readFileSync(new URL("../package-lock.json", import.meta.url), "utf8"));
 
+const manifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+
 function compareVersions(left, right) {
   const a = left.split(".").map(Number);
   const b = right.split(".").map(Number);
@@ -30,4 +32,8 @@ test("all locked cross-spawn versions are outside GHSA-ghv9-86vm-4v8m ranges", (
 
     assert.ok(safe, `Affected cross-spawn version remains at ${path}: ${version}`);
   }
+});
+
+test("package manifest pins the fixed cross-spawn release", () => {
+  assert.equal(manifest.overrides?.["cross-spawn"], "7.1.0");
 });
