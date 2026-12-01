@@ -1,9 +1,23 @@
--- VAYRO-CORE migration drift report (strictly READ ONLY).
--- Execute with a read-only catalog identity. Returns expected later-migration
--- objects and whether they are present in the live schema. No DDL/DML.
+-- VAYRO-CORE complete Prisma migration drift report (STRICTLY READ ONLY).
+-- Execute only with a read-only catalog identity. This query reads catalog
+-- metadata only; it never reads application rows or changes database state.
+-- Missing tables are evidence for reconciliation planning, NOT permission to
+-- baseline, apply, skip, or mark any migration as applied.
 
 WITH expected(kind, object_name, source_migration) AS (
   VALUES
+    -- Complete current Prisma model inventory (27 models).
+    ('TABLE','User','20261106055500_init_vayro_core'),
+    ('TABLE','Tenant','20261106055500_init_vayro_core'),
+    ('TABLE','Membership','20261106055500_init_vayro_core'),
+    ('TABLE','Session','20261106055500_init_vayro_core'),
+    ('TABLE','Product','20261106055500_init_vayro_core'),
+    ('TABLE','License','20261106055500_init_vayro_core'),
+    ('TABLE','AuditEvent','20261106055500_init_vayro_core'),
+    ('TABLE','EmailContact','20261106055500_init_vayro_core'),
+    ('TABLE','EmailContactVerificationToken','20261106055500_init_vayro_core'),
+    ('TABLE','AuthActionToken','20261106055500_init_vayro_core'),
+    ('TABLE','AuthRateLimit','20261106055500_init_vayro_core'),
     ('TABLE','UserMfa','20261108000000_mfa_session_foundation'),
     ('TABLE','MfaRecoveryCode','20261108000000_mfa_session_foundation'),
     ('TABLE','AuthChallenge','20261108000000_mfa_session_foundation'),
@@ -11,6 +25,17 @@ WITH expected(kind, object_name, source_migration) AS (
     ('TABLE','EngineeringTask','20261121130000_durable_task_engine'),
     ('TABLE','EngineeringTaskAttempt','20261121130000_durable_task_engine'),
     ('TABLE','EngineeringTaskDependency','20261122100000_task_dependency_graph'),
+    ('TABLE','GoalRecord','20261125120000_durable_goals_schedules_agents_reviews'),
+    ('TABLE','GoalEpic','20261125120000_durable_goals_schedules_agents_reviews'),
+    ('TABLE','GoalFeature','20261125120000_durable_goals_schedules_agents_reviews'),
+    ('TABLE','RecurringSchedule','20261125120000_durable_goals_schedules_agents_reviews'),
+    ('TABLE','EngineeringAgent','20261125120000_durable_goals_schedules_agents_reviews'),
+    ('TABLE','TaskReview','20261125120000_durable_goals_schedules_agents_reviews'),
+    ('TABLE','Conversation','20261126100000_conversation_archive_foundation'),
+    ('TABLE','ConversationMessage','20261126100000_conversation_archive_foundation'),
+    ('TABLE','ConversationAttachment','20261126100000_conversation_archive_foundation'),
+
+    -- Known high-value column, enum, constraint and migration-ledger checks.
     ('COLUMN','Session.revokedAt','20261108000000_mfa_session_foundation'),
     ('COLUMN','Session.lastSeenAt','20261108000000_mfa_session_foundation'),
     ('COLUMN','Session.assurance','20261108000000_mfa_session_foundation'),
@@ -25,7 +50,8 @@ observed AS (
   SELECT e.kind, e.object_name, e.source_migration,
     CASE e.kind
       WHEN 'TABLE' THEN
-        CASE WHEN to_regclass(format('public.%I', e.object_name)) IS NULL THEN 'MISSING' ELSE 'PRESENT' END
+        CASE WHEN to_regclass(format('public.%I', e.object_name)) IS NULL
+          THEN 'MISSING' ELSE 'PRESENT' END
       WHEN 'COLUMN' THEN
         CASE WHEN EXISTS (
           SELECT 1 FROM information_schema.columns c
@@ -46,7 +72,8 @@ observed AS (
           WHERE n.nspname='public' AND c.conname=e.object_name
         ) THEN 'PRESENT' ELSE 'MISSING' END
       WHEN 'LEDGER' THEN
-        CASE WHEN to_regclass('public."_prisma_migrations"') IS NULL THEN 'MISSING' ELSE 'PRESENT' END
+        CASE WHEN to_regclass('public."_prisma_migrations"') IS NULL
+          THEN 'MISSING' ELSE 'PRESENT' END
     END AS live_status
   FROM expected e
 )
@@ -54,7 +81,7 @@ SELECT kind, object_name, source_migration, live_status
 FROM observed
 ORDER BY CASE live_status WHEN 'MISSING' THEN 0 ELSE 1 END, kind, object_name;
 
--- Baseline inventory summary. It intentionally does not read application rows.
+-- Summary of metadata only. No application rows are read.
 SELECT
   (SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
    WHERE n.nspname='public' AND c.relkind IN ('r','p')) AS public_table_count,
