@@ -9,8 +9,8 @@ const diagnostic = readFileSync(
 );
 
 function prismaModelTables(source) {
-  return [...source.matchAll(/^model\\s+(\\w+)\\s*\\{([\\s\\S]*?)^\\}/gm)].map((match) => {
-    const mapped = match[2].match(/^\\s*@@map\\("([^"]+)"\\)/m);
+  return [...source.matchAll(/^model\s+(\w+)\s*\{([\s\S]*?)^\}/gm)].map((match) => {
+    const mapped = match[2].match(/^\s*@@map\("([^"]+)"\)/m);
     return mapped?.[1] ?? match[1];
   });
 }
@@ -18,7 +18,7 @@ function prismaModelTables(source) {
 test('live migration drift diagnostic covers every Prisma model table', () => {
   const expected = prismaModelTables(schema);
   const covered = new Set(
-    [...diagnostic.matchAll(/\\('TABLE','([^']+)'/g)].map((match) => match[1]),
+    [...diagnostic.matchAll(/\('TABLE','([^']+)'/g)].map((match) => match[1]),
   );
 
   assert.equal(expected.length, 27, 'update the audited model baseline deliberately when schema changes');
@@ -31,13 +31,13 @@ test('live migration drift diagnostic covers every Prisma model table', () => {
 
 test('live migration drift diagnostic is read-only', () => {
   const withoutComments = diagnostic
-    .replace(/--[^\\n]*/g, '')
-    .replace(/\\/\\*[\\s\\S]*?\\*\\//g, '');
+    .replace(/--[^\n]*/g, '')
+    .replace(/\/\*[\s\S]*?\*\//g, '');
 
   assert.doesNotMatch(
     withoutComments,
-    /\\b(INSERT|UPDATE|DELETE|MERGE|CREATE|ALTER|DROP|TRUNCATE|GRANT|REVOKE|CALL|DO)\\b/i,
+    /\b(INSERT|UPDATE|DELETE|MERGE|CREATE|ALTER|DROP|TRUNCATE|GRANT|REVOKE|CALL|DO)\b/i,
     'diagnostic must not contain database state-changing statements',
   );
-  assert.match(withoutComments, /\\bSELECT\\b/i);
+  assert.match(withoutComments, /\bSELECT\b/i);
 });
