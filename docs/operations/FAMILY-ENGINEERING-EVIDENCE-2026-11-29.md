@@ -188,3 +188,23 @@ RLS enabled without policies remains an unresolved security/configuration gate. 
 The Railway state shows staged production changes but no verified active VAYRO runtime. The two VAYRO service configurations are not a dedicated independent VAYRO project; one is failed and one proposed service is still staged. HTTP request metrics are empty. The Supabase project has no applied migration history and no RLS policies. Consequently, the family remains **DEPLOYMENT BLOCKED / AUTONOMOUS RUNTIME NOT VERIFIED**.
 
 No Railway patch was accepted, no deployment/restart was triggered, no secret value was read, no Supabase write was performed, and no PR was merged.
+
+
+## Addendum 2 — exact-head follow-up verification
+
+### ARMIN MARKET PR #2
+
+The new head `510e5cb14c6eb1887c7213a305003768e46029d8` was subsequently verified by:
+- Android workflow run `46627127111`: overall workflow conclusion **failure** only because `dependency-review` failed; the separate `build` job passed, including domain unit tests, debug APK assembly and artifact upload.
+- CodeQL run `46627127182`: **success**.
+- Uploaded artifact: `armin-market-debug-apk`, 9,173,985 bytes, ZIP digest `sha256:0c89dadf95670744d6fb9564e4cf3d835b43877a0bb57b9230a8f19c9dcbad13`. This is a debug/test artifact, not a release-signed APK or device UAT.
+- Dependency Review remains blocked by the repository's disabled Dependency Graph setting. No settings were changed.
+
+### Supabase access detail
+
+Additional read-only catalog queries confirmed:
+- `pg_policies` returns **zero** policies for the `public` schema.
+- The observed `information_schema.role_table_grants` entries are granted only to `postgres`; no table grants were returned for `anon`, `authenticated` or `service_role`.
+- Among the inspected standard roles, `anon`, `authenticated` and `service_role` cannot log in directly; `service_role` has `rolbypassrls=true`. No `vayro_app`, `vayro_auth`, `vayro_task_worker`, `vayro_task_scheduler` or `vayro_platform` roles were found.
+
+This confirms a missing application-role/policy baseline, but the absence of table grants to API roles means these findings alone do **not** prove public table exposure. The schema remains unready for the intended application runtime until the least-privilege role/grant/policy model is reviewed and applied through an authorized, separately backed-up migration process.
