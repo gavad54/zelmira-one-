@@ -124,3 +124,67 @@ All Supabase operations in this run were read-only SELECT/metadata/advisor calls
 6. **LEADORA runtime:** resolve the protected production database credential/configuration and prove staging/runtime health, backup/restore and device UAT before release.
 
 **Final state:** engineering evidence is improved and stored; production, commercial release and independent autonomous runtime remain **BLOCKED / NOT VERIFIED**. No progress percentage is asserted.
+
+
+## Addendum — live refresh 2026-12-01 13:54 Asia/Tehran
+
+This addendum supersedes the earlier snapshot only where the live observations below differ. All checks were read-only unless explicitly identified as GitHub development-branch commits.
+
+### 1. GitHub exact-head refresh
+
+| Repository / PR | Current state | Exact head SHA | Exact-head workflow evidence |
+|---|---|---|---|
+| VAYRO #47 | closed, merged 2026-11-26 | `479f144962ce16c98ce22d44b84bc5005d964652` | VAYRO CI `45760049320`, CodeQL `45760049533`, lockfile `45760049224`: all success |
+| ARIA #3 | open, Draft, unmerged | `41cd4770e6f9ea8eacda42b2798768d72aedd021` | ARIA CI `46190205993`, web catalog `46190206052`, CodeQL `46190205987`: all success |
+| ARIANA #1 | open, Draft, unmerged | `f1983d9e03dbd9925789c0dd642e2183ec7de7fb` | ARIANA CI `46133513036`, CodeQL `46133513092`: both success |
+| LEADORA #54 | open, Draft, unmerged | `a45c750ecda9579ef0a31c4fb50e95bafd31c0e8` | CI `45621207271`, regression/security `45621207228`, Android test APK `45621207111`, CodeQL `45621207311`: all success |
+| ARMIN MARKET #2 | open, Draft, unmerged | `510e5cb14c6eb1887c7213a305003768e46029d8` | New exact-head Actions runs were not returned at snapshot time; verification is pending |
+
+PR #47 is confirmed merged; its PR-head checks above are not evidence of a separate test run on the merge commit or current main. Current VAYRO main is `527db3a8051c3eef15c974c43ded4b6e755a75b3`; no PR-triggered workflow runs or combined statuses were returned for that exact SHA.
+
+#### ARMIN MARKET — exact-head correction and new preservation fix
+
+On parent SHA `ed3be25a818d52c35fc83f64643aeb9c3253befe`, workflow run `46407750005` concluded failure because the `dependency-review` job failed; the separate `build` job completed successfully, including domain unit tests and debug APK build. CodeQL run `46407750015` succeeded. The failure is the repository's disabled Dependency Graph setting, not an Android build failure and not evidence of a dependency vulnerability.
+
+Three commits were added to the existing PR #2 development branch:
+
+- `0ada7d702edee8b1e680629afe755872530599fd` — `MarketCartSnapshotCodec.kt` now rejects unknown snapshot versions instead of treating them as an empty cart.
+- `f226277ddb854659854a5d794ec89682e1eda224` — `MainActivity.kt` preserves an incompatible local snapshot, blocks accidental overwrite, and offers only an explicit user-selected reset.
+- `510e5cb14c6eb1887c7213a305003768e46029d8` — updates the codec regression test for missing versus unsupported snapshot versions.
+
+The PR head is now `510e5cb14c6eb1887c7213a305003768e46029d8`. No test or build result is claimed for this new SHA until its own Actions run completes. Dependency Graph enablement remains **WAITING_FOR_OWNER**.
+
+### 2. Railway — refreshed read-only state
+
+Accessible projects remain only `ARIA Web` (`c936dddd-5aa7-46d9-bd04-aa77f2164586`) and `LEADORA` (`806faa38-6cdd-4a6a-bad4-0e94cf6070fa`). There is still no dedicated VAYRO Railway project.
+
+**ARIA Web / production**
+- Live service `aria-web` has one configured replica, no mounted volume or bucket, and its latest deployment `6354aa02-a334-4457-a46d-5f41188845a5` is FAILED.
+- Staged patch `b9d85124-4dfe-42fe-8fe2-136f239987b0` is STAGED, updated 2026-12-01 07:38:42 UTC, seven changes, non-destructive. It would repoint the existing service from the live VAYRO repository/main source to the ARIA repository/feature branch, and create a separate VAYRO service from `gavad54/zelmira-one-`, branch `brand/vayro-name-only`, commit `6602c54eea9312589129b79304c38e25c9d338c4`.
+- This patch is pending, not live. It was not accepted or deployed. **WAITING_FOR_OWNER:** review the service repoint and staged VAYRO branch/commit before any production config commit.
+
+**LEADORA / production**
+- Service `VAYRO` is live-configured from `gavad54/zelmira-one-`, branch `security/mfa-session-endpoint-gates`, one replica, no volume; latest deployment `f2f67daf-5d15-4dc1-91e2-3596fe521d6d` is FAILED (commit `0b7d70d420371e670e9082cfdba573241749b172`).
+- Service `leadora-web` has a live 500 MB volume `leadora-data` mounted at `/data`, but no active latest deployment. Its staged patch changes its source from `main` to `feature/owner-ai-command-center` and adds encrypted variables named `LEADORA_BACKUP_DIR` and `LEADORA_DB`; values were redacted and not read.
+- Patch `9f5c6c21-3e1d-4d9f-a829-32b1ea9c4138` is STAGED, updated 2026-12-01 07:42:41 UTC, six changes, non-destructive. It was not accepted or deployed. **WAITING_FOR_OWNER:** review the staged branch and encrypted configuration additions before any production commit.
+
+HTTP metrics returned zero samples and zero requests in the preceding 24 hours for `aria-web`, `VAYRO` under LEADORA, and `leadora-web`. This is not a successful health check. Both project webhook lists are empty. Monitor listing remains UNVERIFIED because Railway Automations is not enabled for this connection.
+
+### 3. Supabase VAYRO-CORE — refreshed read-only state
+
+Project `wdqhdnhpgxhmmfeyxwxr` remains `ACTIVE_HEALTHY`, PostgreSQL `17.11.0.018`, region `eu-central-1`.
+
+- Migration history: zero applied migrations.
+- Public application schema: 11 tables; all 11 have RLS enabled; all 11 have zero rows.
+- Security findings: 11 `rls_enabled_no_policy` findings.
+- Performance findings: 10 unused-index findings. No index was dropped or altered.
+- Health findings: none.
+- No live schema, data, role, grant or policy mutation was performed.
+
+RLS enabled without policies remains an unresolved security/configuration gate. No production SQL write, DDL, migration, grant or policy operation is authorized by this audit.
+
+### 4. Runtime and release decision
+
+The Railway state shows staged production changes but no verified active VAYRO runtime. The two VAYRO service configurations are not a dedicated independent VAYRO project; one is failed and one proposed service is still staged. HTTP request metrics are empty. The Supabase project has no applied migration history and no RLS policies. Consequently, the family remains **DEPLOYMENT BLOCKED / AUTONOMOUS RUNTIME NOT VERIFIED**.
+
+No Railway patch was accepted, no deployment/restart was triggered, no secret value was read, no Supabase write was performed, and no PR was merged.
