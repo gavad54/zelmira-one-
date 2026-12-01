@@ -1,6 +1,5 @@
 import { randomUUID } from "node:crypto";
-
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+import { sleepAbortable } from "../lib/sleep-abortable.mjs";
 const SCHEDULER_ID = process.env.TASK_SCHEDULER_ID ?? `vayro-scheduler-${randomUUID()}`;
 const POLL_MS = Number(process.env.TASK_SCHEDULER_POLL_MS ?? 5_000);
 const BATCH_SIZE = Number(process.env.TASK_SCHEDULER_BATCH_SIZE ?? 10);
@@ -55,14 +54,14 @@ async function main() {
         const updated = Number(reconciled[0]?.updated ?? 0);
         console.info(JSON.stringify({ event: "scheduler_cycle", schedulerId: SCHEDULER_ID, created, reconciled: updated }));
         backoff = POLL_MS;
-        if (created === 0) await sleep(POLL_MS);
+        if (created === 0) await sleepAbortable(POLL_MS, shutdown.signal);
       } catch (error) {
         console.error(JSON.stringify({
           event: "scheduler_loop_error",
           code: /^[A-Z0-9_]{2,80}$/.test(error?.message ?? "") ? error.message : "SCHEDULER_DATABASE_ERROR",
           retryInMs: backoff
         }));
-        await sleep(backoff);
+        await sleepAbortable(backoff, shutdown.signal);
         backoff = Math.min(60_000, backoff * 2);
       }
     }
