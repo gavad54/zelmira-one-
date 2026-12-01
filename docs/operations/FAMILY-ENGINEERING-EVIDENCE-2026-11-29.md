@@ -228,3 +228,27 @@ This confirms a missing application-role/policy baseline, but the absence of tab
 - Lockfile validation run `46628511068`: PASS.
 - VAYRO CI run `46628510974` and CodeQL run `46628510954`: IN_PROGRESS at this snapshot; no final result is claimed.
 - PR #79 remains Draft/open and unmerged. PR #78 remains blocked until the dependency remediation is integrated into the base and the worker change is re-tested on its own exact head. No merge or production action was taken.
+
+
+## Addendum 4 — dependency remediation verified; worker PR retest queued
+
+### PR #79 exact-head verification
+
+For head `9494c7b5085c750353245864f60caf0397b8879f`:
+- VAYRO CI run `46628510974`: **PASS**.
+- npm lockfile validation run `46628511068`: **PASS**.
+- CodeQL run `46628510954`: **PASS**.
+- CI passed `npm ci`, `npm audit --audit-level=moderate`, unit tests, Prisma generation/validation, isolated PostgreSQL migration and catalog reconciliation, RLS/FORCE-RLS coverage, auth/worker/scheduler/platform role-boundary tests, recurring schedule and goal reconciliation, dependency-gated task claims, stale-lease recovery tests, tenant isolation, lint, typecheck, production build, Docker image build and PostgreSQL/production-HTTP integration tests.
+
+This verifies the lockfile-only security remediation on its exact SHA. It does not prove a production deployment or Windows device execution.
+
+### PR #78 updated exact head
+
+The worker-shutdown branch now also contains the same patched `cross-spawn@7.1.2` lockfile entry so its CI can execute without bypassing the security gate.
+
+- PR #78 current head: `d6ae6fbe306b55963930b727101c4807c3e41054`.
+- New exact-head VAYRO CI run: `46629169626` — **IN_PROGRESS** at this snapshot; dependency installation is still running.
+- New lockfile validation run: `46629169532` — **IN_PROGRESS**.
+- New CodeQL run: `46629169489` — **IN_PROGRESS**.
+
+The standalone security PR #79 remains open/Draft as the isolated lockfile remediation. PR #78 remains open/Draft; no merge or deployment was performed.
