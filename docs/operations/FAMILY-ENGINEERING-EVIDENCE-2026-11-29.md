@@ -208,3 +208,23 @@ Additional read-only catalog queries confirmed:
 - Among the inspected standard roles, `anon`, `authenticated` and `service_role` cannot log in directly; `service_role` has `rolbypassrls=true`. No `vayro_app`, `vayro_auth`, `vayro_task_worker`, `vayro_task_scheduler` or `vayro_platform` roles were found.
 
 This confirms a missing application-role/policy baseline, but the absence of table grants to API roles means these findings alone do **not** prove public table exposure. The schema remains unready for the intended application runtime until the least-privilege role/grant/policy model is reviewed and applied through an authorized, separately backed-up migration process.
+
+
+## Addendum 3 — VAYRO CI dependency-security blocker (2026-12-01)
+
+### PR #78 — worker shutdown change
+
+- PR: https://github.com/gavad54/zelmira-one-/pull/78
+- Exact head: `0e342bc1dcd8cdf03a8310c718e86ce8ba22a469`.
+- CI run `46627732663` failed at `npm audit --audit-level=moderate` before unit tests, Prisma validation, lint, typecheck, production build or integration tests could run.
+- The reported package was `cross-spawn@7.0.6`, pulled by the development dependency ESLint via range `^7.0.6`. The current GitHub-reviewed advisory GHSA-ghv9-86vm-4v8m / CVE-2026-137199 marks `>=7.0.0 <7.1.0` affected and `7.1.0` patched.
+- This is a critical dependency-security gate in the development toolchain. The observed dependency path does not by itself prove a production-runtime exposure.
+
+### PR #79 — lockfile-only remediation
+
+- PR: https://github.com/gavad54/zelmira-one-/pull/79
+- Exact head: `9494c7b5085c750353245864f60caf0397b8879f`.
+- Only `package-lock.json` changed: `cross-spawn` is pinned by the lock to `7.1.2`, which is above the advisory's patched floor `7.1.0`; registry URL and SHA-512 integrity are recorded.
+- Lockfile validation run `46628511068`: PASS.
+- VAYRO CI run `46628510974` and CodeQL run `46628510954`: IN_PROGRESS at this snapshot; no final result is claimed.
+- PR #79 remains Draft/open and unmerged. PR #78 remains blocked until the dependency remediation is integrated into the base and the worker change is re-tested on its own exact head. No merge or production action was taken.
