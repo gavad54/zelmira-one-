@@ -80,13 +80,17 @@ Current observations that must be reflected in the first evidence-backed assessm
 
 These observations are evidence inputs, not a completed product score. Re-check them before each subsequent assessment.
 
-## 6. Governance and safety
+## 6. Temporary CI security prerequisite
+
+The scorecard PR also carries the same `cross-spawn 7.1.0` lockfile remediation and regression test as PR #80. This is intentionally duplicated only to ensure the scorecard branch is tested against a dependency tree that passes the repository's mandatory audit while PR #80 remains unmerged. After one security patch is merged, reconcile the other PR to avoid maintaining duplicate changes.
+
+## 7. Governance and safety
 
 - No PR merge, production deployment, production migration, schema/data mutation, secret change, paid resource, DNS change or release approval is implied by this scorecard.
 - Product boundaries remain fixed: ARIA does not own accounting/ERP; ARIANA does. LEADORA and ARMIN MARKET remain independent products. DANA remains internal to VAYRO.
 - A catalogue entry, placeholder screen, static prototype, adapter contract or planned module is not a completed executable workflow.
 - Preserve historical capabilities and identifiers. Any removal or consolidation requires an explicit crosswalk, regression evidence, backup/restore and the approvals applicable to that change.
 
-## 7. Machine-readable source
+## 8. Machine-readable source
 
 The canonical weights, status rules, product registry and release gates are in `governance/product-progress-scorecard.v1.json`. The scoring utility and tests are intended to make arithmetic deterministic and prevent unverified evidence from being counted as complete.
