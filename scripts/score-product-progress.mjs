@@ -27,6 +27,7 @@ export function calculateScorecard(config, productKey) {
     }
     let dimensionPoints = 0;
     let dimensionCoverage = 0;
+    let applicableWeight = 0;
     for (const item of criteria) {
       if (!STATUSES.has(item.status)) throw new Error(`Invalid status for ${item.id}`);
       if (!Number.isFinite(item.weight) || item.weight <= 0) throw new Error(`Invalid weight for ${item.id}`);
@@ -47,13 +48,14 @@ export function calculateScorecard(config, productKey) {
           throw new Error(`NOT_APPLICABLE requires owner approval, rationale and evidence: ${item.id}`);
         }
       }
-      if (item.status !== "UNVERIFIED" && item.status !== "NOT_APPLICABLE") {
-        dimensionCoverage += item.weight;
+      if (item.status !== "NOT_APPLICABLE") {
+        applicableWeight += item.weight;
+        if (item.status !== "UNVERIFIED") dimensionCoverage += item.weight;
         dimensionPoints += item.weight * score / 100;
       }
     }
-    const dimensionScore = criteria.length ? dimensionPoints / 100 : null;
-    const dimensionEvidenceCoverage = criteria.length ? dimensionCoverage : 0;
+    const dimensionScore = applicableWeight > 0 ? (dimensionPoints / applicableWeight) * 100 : null;
+    const dimensionEvidenceCoverage = applicableWeight > 0 ? (dimensionCoverage / applicableWeight) * 100 : 0;
     points += dimensionWeight * (dimensionScore ?? 0) / 100;
     coverage += dimensionWeight * dimensionEvidenceCoverage / 100;
     assessedCriteria += criteria.filter(x => x.status !== "UNVERIFIED").length;
