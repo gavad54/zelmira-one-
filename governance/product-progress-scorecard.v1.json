@@ -91,17 +91,6 @@
         }
       },
       {
-        "product": "VAYRO",
-        "pr": 82,
-        "headSha": "ad45d46cb2ac7a307303bb5b7c9328d4e8558101",
-        "state": "OPEN_DRAFT",
-        "checks": {
-          "ci": "PENDING_REFRESH_AFTER_LATEST_COMMIT",
-          "codeql": "PENDING_REFRESH_AFTER_LATEST_COMMIT",
-          "lockfileValidation": "PENDING_REFRESH_AFTER_LATEST_COMMIT"
-        }
-      },
-      {
         "product": "ARIA",
         "pr": 3,
         "headSha": "41cd4770e6f9ea8eacda42b2798768d72aedd021",
