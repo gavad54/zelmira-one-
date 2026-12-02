@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "asOf": "2026-12-02",
+  "weights": {
+    "architecture": 15,
+    "implementation": 35,
+    "verification": 20,
+    "security": 15,
+    "release": 15
+  },
+  "publishability": {
+    "minimumEvidenceCoverage": 80,
+    "minimumDimensionCoverage": 60
+  },
+  "statusRules": {
+    "PASS": "100 points; requires at least one immutable evidence reference",
+    "PARTIAL": "1-99 points; requires explicit score, scope and evidence",
+    "FAIL": "0 points; requires evidence describing the failed check",
+    "UNVERIFIED": "0 points; no evidence or evidence is stale/incomplete",
+    "NOT_APPLICABLE": "excluded only with owner-approved rationale and evidence"
+  },
+  "products": [
+    {"key":"VAYRO","repository":"gavad54/zelmira-one-","pullRequest":null,"productType":"mother-platform"},
+    {"key":"ARIA","repository":"gavad54/aria-android","pullRequest":3,"productType":"independent-app"},
+    {"key":"ARIANA","repository":"gavad54/ARIANA","pullRequest":1,"productType":"independent-app"},
+    {"key":"LEADORA","repository":"gavad54/LEADORA","pullRequest":54,"productType":"independent-app"},
+    {"key":"ARMIN MARKET","repository":"gavad54/Armin_market","pullRequest":2,"productType":"independent-app"}
+  ],
+  "assessments": {
+    "VAYRO": {},
+    "ARIA": {},
+    "ARIANA": {},
+    "LEADORA": {},
+    "ARMIN MARKET": {}
+  },
+  "releaseGates": [
+    "production-commit-matches-approved-source",
+    "independent-encrypted-backup",
+    "isolated-restore-and-invariant-check",
+    "release-signing-and-artifact-verification",
+    "android-install-and-real-device-run",
+    "owner-uat-and-explicit-release-approval"
+  ]
+}
