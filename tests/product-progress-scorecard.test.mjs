@@ -42,3 +42,26 @@ test("a fully evidenced score is deterministic and separately reports coverage",
   assert.equal(result.publishableHeadlinePercentage, 100);
   assert.equal(result.status, "PUBLISHED");
 });
+
+test("owner-approved NOT_APPLICABLE criteria are excluded from score and coverage denominators", () => {
+  const sample = structuredClone(config);
+  for (const dimension of Object.keys(sample.weights)) {
+    sample.assessments.VAYRO[dimension] = [{
+      id: dimension + "-pass",
+      weight: 80,
+      status: "PASS",
+      evidence: [{commit:"0123456789abcdef0123456789abcdef01234567",runId:"12345",observedAt:"2026-12-02T00:00:00Z"}]
+    },{
+      id: dimension + "-na",
+      weight: 20,
+      status: "NOT_APPLICABLE",
+      ownerApproval: "owner-decision-2026-12-02",
+      rationale: "Explicitly outside this product's approved scope",
+      evidence: [{reference:"approved-product-boundary"}]
+    }];
+  }
+  const result = calculateScorecard(sample, "VAYRO");
+  assert.equal(result.verifiedLowerBoundScore, 100);
+  assert.equal(result.evidenceCoverage, 100);
+  assert.equal(result.publishableHeadlinePercentage, 100);
+});
