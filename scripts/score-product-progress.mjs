@@ -52,7 +52,7 @@ export function calculateScorecard(config, productKey) {
     }
     const dimensionScore = criteria.length ? dimensionPoints / 100 : null;
     const dimensionEvidenceCoverage = criteria.length ? dimensionCoverage : 0;
-    points += dimensionWeight * (dimensionScore ?? 0);
+    points += dimensionWeight * (dimensionScore ?? 0) / 100;
     coverage += dimensionWeight * dimensionEvidenceCoverage / 100;
     assessedCriteria += criteria.filter(x => x.status !== "UNVERIFIED").length;
     dimensions[dimension] = {
