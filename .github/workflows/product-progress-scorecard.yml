@@ -1,0 +1,30 @@
+name: Product progress scorecard tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "governance/product-progress-scorecard.v1.json"
+      - "scripts/score-product-progress.mjs"
+      - "tests/product-progress-scorecard.test.mjs"
+      - ".github/workflows/product-progress-scorecard.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  scorecard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Run isolated scorecard tests
+        run: node --test tests/product-progress-scorecard.test.mjs
+      - name: Verify CLI emits NOT_RATED for the unpopulated baseline
+        run: |
+          node scripts/score-product-progress.mjs > /tmp/scorecard.json
+          node -e "const r=require('/tmp/scorecard.json'); if(r.results.some(x=>x.status!=='NOT_RATED'||x.publishableHeadlinePercentage!==null)) process.exit(1)"
