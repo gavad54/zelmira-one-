@@ -20,11 +20,36 @@
     "NOT_APPLICABLE": "excluded only with owner-approved rationale and evidence"
   },
   "products": [
-    {"key":"VAYRO","repository":"gavad54/zelmira-one-","pullRequest":null,"productType":"mother-platform"},
-    {"key":"ARIA","repository":"gavad54/aria-android","pullRequest":3,"productType":"independent-app"},
-    {"key":"ARIANA","repository":"gavad54/ARIANA","pullRequest":1,"productType":"independent-app"},
-    {"key":"LEADORA","repository":"gavad54/LEADORA","pullRequest":54,"productType":"independent-app"},
-    {"key":"ARMIN MARKET","repository":"gavad54/Armin_market","pullRequest":2,"productType":"independent-app"}
+    {
+      "key": "VAYRO",
+      "repository": "gavad54/zelmira-one-",
+      "pullRequest": null,
+      "productType": "mother-platform"
+    },
+    {
+      "key": "ARIA",
+      "repository": "gavad54/aria-android",
+      "pullRequest": 3,
+      "productType": "independent-app"
+    },
+    {
+      "key": "ARIANA",
+      "repository": "gavad54/ARIANA",
+      "pullRequest": 1,
+      "productType": "independent-app"
+    },
+    {
+      "key": "LEADORA",
+      "repository": "gavad54/LEADORA",
+      "pullRequest": 54,
+      "productType": "independent-app"
+    },
+    {
+      "key": "ARMIN MARKET",
+      "repository": "gavad54/Armin_market",
+      "pullRequest": 2,
+      "productType": "independent-app"
+    }
   ],
   "assessments": {
     "VAYRO": {},
@@ -40,5 +65,113 @@
     "release-signing-and-artifact-verification",
     "android-install-and-real-device-run",
     "owner-uat-and-explicit-release-approval"
-  ]
+  ],
+  "latestObservedEvidence": {
+    "observedAt": "2026-12-02",
+    "repositoryPullRequests": [
+      {
+        "product": "VAYRO",
+        "pr": 80,
+        "headSha": "87603d65ebcc9e38898ac57d3c6fa15cfd2e7d2c",
+        "state": "OPEN_DRAFT",
+        "checks": {
+          "vayroCi": "PASS",
+          "codeql": "PASS",
+          "lockfileValidation": "PASS"
+        }
+      },
+      {
+        "product": "VAYRO",
+        "pr": 81,
+        "headSha": "0b2f13405aec6d5e839c0bc30bfa063083e96b87",
+        "state": "OPEN_DRAFT",
+        "checks": {
+          "vayroCi": "FAIL_LOCKED_DEPENDENCY_AUDIT",
+          "codeql": "PASS"
+        }
+      },
+      {
+        "product": "VAYRO",
+        "pr": 82,
+        "headSha": "ad45d46cb2ac7a307303bb5b7c9328d4e8558101",
+        "state": "OPEN_DRAFT",
+        "checks": {
+          "ci": "PENDING_REFRESH_AFTER_LATEST_COMMIT",
+          "codeql": "PENDING_REFRESH_AFTER_LATEST_COMMIT",
+          "lockfileValidation": "PENDING_REFRESH_AFTER_LATEST_COMMIT"
+        }
+      },
+      {
+        "product": "ARIA",
+        "pr": 3,
+        "headSha": "41cd4770e6f9ea8eacda42b2798768d72aedd021",
+        "base": "engineering/aria-functional-redesign-2026-11-19",
+        "state": "OPEN_DRAFT",
+        "checks": {
+          "ariaCi": "PASS",
+          "webCatalogCi": "PASS",
+          "codeql": "PASS"
+        }
+      },
+      {
+        "product": "ARIANA",
+        "pr": 1,
+        "headSha": "f1983d9e03dbd9925789c0dd642e2183ec7de7fb",
+        "state": "OPEN_DRAFT",
+        "checks": {
+          "arianaCi": "PASS",
+          "codeql": "PASS"
+        }
+      },
+      {
+        "product": "LEADORA",
+        "pr": 54,
+        "headSha": "a45c750ecda9579ef0a31c4fb50e95bafd31c0e8",
+        "state": "OPEN_DRAFT",
+        "checks": {
+          "regressionSecurity": "PASS",
+          "androidTestApk": "PASS",
+          "leadoraCi": "PASS",
+          "codeql": "PASS"
+        }
+      },
+      {
+        "product": "ARMIN MARKET",
+        "pr": 2,
+        "headSha": "e8a73352b8af62cc69bb7a48d209a8ae39eec3ee",
+        "state": "OPEN_DRAFT",
+        "checks": {
+          "androidApkBuildJob": "PASS",
+          "codeql": "PASS",
+          "dependencyReview": "FAIL_DEPENDENCY_GRAPH_DISABLED"
+        }
+      }
+    ],
+    "liveInfrastructure": {
+      "railway": {
+        "accessibleProjects": [
+          "ARIA Web",
+          "LEADORA"
+        ],
+        "dedicatedVayroProject": "NOT_FOUND",
+        "vayroNamedServicesLatestDeployment": "FAILED",
+        "stagedChanges": "PRESENT_NOT_APPLIED"
+      },
+      "supabase": {
+        "projectId": "wdqhdnhpgxhmmfeyxwxr",
+        "status": "ACTIVE_HEALTHY",
+        "publicTables": 11,
+        "appliedMigrations": 0,
+        "rlsEnabledTables": 11,
+        "rlsPolicies": 0,
+        "securityAdvisorNoPolicyFindings": 11
+      },
+      "releaseEvidence": {
+        "independentEncryptedBackup": "NOT_VERIFIED",
+        "isolatedRestore": "NOT_VERIFIED",
+        "vayroAndroidRealDeviceRun": "NOT_VERIFIED",
+        "ownerUat": "NOT_VERIFIED"
+      }
+    }
+  }
 }
