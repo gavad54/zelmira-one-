@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const DIMENSIONS = ["architecture", "implementation", "verification", "security", "release"];
 const STATUSES = new Set(["PASS", "PARTIAL", "FAIL", "UNVERIFIED", "NOT_APPLICABLE"]);
@@ -81,7 +83,7 @@ export function calculateScorecard(config, productKey) {
   };
 }
 
-if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const file = process.argv[2] || "governance/product-progress-scorecard.v1.json";
   const config = JSON.parse(fs.readFileSync(file, "utf8"));
   const keys = process.argv.slice(3);
