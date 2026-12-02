@@ -1,56 +1,61 @@
-# وایرو | VAYRO
+# Independent Product Engineering Archive
 
-**INTELLIGENCE. WITHOUT LIMITS.**
+**Repository status:** Historical engineering source; not a target application.
+**Architecture baseline:** Eleven independent applications. There is no VAYRO mother app and no DANA product or mandatory command center.
 
-VAYRO is the Persian-first, mobile-first mother application and platform for eleven independently governed specialist products. The application name shown to users is **VAYRO / وایرو** only.
+This repository (`gavad54/zelmira-one-`) is retained temporarily to preserve source history and support a controlled, reversible audit/extraction of reusable code. Its name, code, historical infrastructure and past product-family documents must not be interpreted as approval to operate or restore VAYRO as a product. No repository, data, service, volume, secret or historical artifact is deleted by this documentation change.
 
-## Approved product family
+## Target independent applications
 
 | Product | Domain |
 |---|---|
-| ARVAND | International trade, import and export |
+| ARVAND | International trade, import/export and logistics |
 | CHARSU | Marketplace and commerce network |
 | GANJINEH | Digital stores and e-commerce |
 | NEGAH | Creative studio and content production |
 | SEPEHR | Cloud and digital infrastructure |
 | NAMA | Website and landing-page builder |
-| PAYAM | Marketing and customer growth |
+| PAYAM | Marketing, CRM and customer growth |
 | LEADORA | Distribution, sales, inventory and commercial operations |
-| ARIANA | Accounting, finance and ERP |
+| ARIANA | Accounting, finance, tax and ERP |
 | ARIA | Social, communications, services and listings — no accounting/ERP |
 | ARMIN MARKET | Buyer requests, supplier quotations and sourcing |
 
-**DANA is VAYRO's internal AI intelligence and orchestration capability, not a twelfth product.** Product data, authorization and release boundaries remain independent. ARIA must not contain accounting/ERP; ARIANA owns that domain.
+Every product must independently own its repository, runtime/deployment, database/storage/backup, identity/authorization, API, owner administration, product-scoped AI capability, revenue lifecycle, tests and release gates. No product depends on VAYRO or DANA. See [the corrected product boundaries and verified repository inventory](docs/PRODUCT-BOUNDARIES.md).
 
-## Engineering status — 2026-11-26
+## Legacy source inventory — not a product roadmap
 
-The main branch now includes:
-- The VAYRO product-family and task-engine foundation.
-- Tenant-scoped conversation APIs, Persian RTL conversation list/detail UI, active/archive views, pagination, full-text search and audited bounded JSON export (5,000-message / 10 MiB caps).
-- DANA conversation context using up to 20 validated USER/ASSISTANT messages, with the user/assistant turn and AI generation persisted transactionally.
-- Provider-neutral encrypted S3-compatible database backup and isolated-restore workflows, plus workflow contract tests and runbooks.
-- A hardened Android WebView wrapper and Gradle debug-build workflow.
+The following implementation notes describe code that exists in this historical repository. They are not authorization to continue VAYRO/DANA as applications, and they are not proof that any of the eleven products is operational.
 
-Exact-head CI and CodeQL passed for the conversation/archive + backup integration and DANA conversation-context changes. Android Gradle compilation passed on the isolated integration branch. These are source/CI checks, not production acceptance, a live backup/restore proof or a security certification.
+### Historical implementation notes — 2026-11-26
 
-### Live infrastructure and release gates
+The main branch historically included:
+- Product-family and task-engine foundation.
+- Tenant-scoped conversation APIs, Persian RTL conversation list/detail UI, active/archive views, pagination, full-text search and bounded JSON export.
+- DANA conversation context and transactional persistence.
+- Provider-neutral encrypted S3-compatible database backup and isolated-restore workflows.
+- Android WebView wrapper and Gradle debug-build workflow.
 
-- VAYRO-CORE is a dedicated Supabase PostgreSQL 17 project. Its live public schema is not reconciled with the current Prisma migration history: 11 public tables, no registered migration history, no public RLS policies and no dedicated VAYRO runtime roles were observed in the latest read-only audit. Do not run production migrations until an independent encrypted backup and isolated restore are verified.
-- An independent VAYRO Railway project could not be created because the connected Railway account's trial has expired. Existing VAYRO-named services inside ARIA Web and LEADORA are not independent VAYRO hosting and must not be reused.
-- Encrypted S3 backup and isolated-restore workflows are committed, but provider selection, private bucket, protected GitHub Environment secrets/variables, successful encrypted backup and successful restore drill are not yet evidenced.
-- Transactional email adapters and owner license-management foundations exist. Production email delivery, a legally approved payment provider, payment webhooks/reconciliation/refunds and commercial activation are not production-proven.
-- Android WebView source and compile CI exist. An installable APK requires the exact dedicated VAYRO HTTPS URL; real-device tests and owner-controlled release signing remain outstanding. The current compile-only workflow does not publish a test APK.
-- Archive binary upload/download and private object storage, background/bulk export jobs, retention/legal hold and complete DANA streaming/tool orchestration remain incomplete.
-- DANA's provider credentials/model selection are not configured in a dedicated VAYRO runtime. AI billing is explicitly NOT_CONNECTED.
-- The eleven products are not all independently implemented, deployed and acceptance-tested. A catalogue or API contract is not a completed product.
-- Owner UAT, incident/restore rehearsal, endpoint-by-endpoint authorization review, CSP/security review and explicit release approval remain required.
+Historical exact-head CI and CodeQL results were source-level checks only. They did not prove production acceptance, live backup/restore, security certification or product independence. Any code reused by a target product must first pass ownership, dependency, data-flow, security and license review and be moved only through that product's own reviewed PR.
 
-Customer onboarding, real payments, production data collection and public release must remain disabled until the relevant gates are independently evidenced.
+### Historical infrastructure and release blockers
 
-## Stack
+The previous VAYRO implementation recorded these unresolved issues; all must be rechecked before any reuse:
+- A legacy Supabase schema/migration mismatch and missing public RLS policies/runtime roles.
+- No verified independent legacy hosting; VAYRO-named services inside other product hosting must not be treated as independent.
+- No evidenced encrypted off-provider backup plus successful isolated restore.
+- Production email delivery, legally approved payment lifecycle and reconciliation not proven.
+- Android source/build/device/signing gates incomplete.
+- Archive binary storage, bulk export jobs and retention/legal hold incomplete.
+- DANA provider configuration and complete tool orchestration not proven.
+- The eleven target products are not all independently implemented, deployed and acceptance-tested.
+
+These are legacy observations, not a current live audit. Do not execute migrations, deploy, alter DNS, change secrets, activate payments or delete resources based on this README.
+
+## Stack historically present
 
 - Next.js App Router, React and TypeScript
-- PostgreSQL 17 and Prisma
+- PostgreSQL and Prisma
 - Zod input validation
 - GitHub Actions CI, CodeQL and isolated PostgreSQL integration tests
 - Android WebView wrapper with Gradle / Java 17 / Android SDK 35
@@ -72,6 +77,5 @@ Customer onboarding, real payments, production data collection and public releas
 - `npm run typecheck`
 - `npm run build`
 - `npm run db:validate`
-- `npm run db:migrate:deploy` — only after schema reconciliation, independent backup, verified restore and an approved migration plan.
 
-Never commit secrets, production credentials, signing keys, customer data or backups.
+Do not run production migrations from this repository. Never commit secrets, production credentials, signing keys, customer data or backups.
