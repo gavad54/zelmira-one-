@@ -1,77 +1,82 @@
-# وایرو | VAYRO
+# آرشیو مهندسی تاریخی — بدون محصول مادر
 
-**INTELLIGENCE. WITHOUT LIMITS.**
+**وضعیت این مخزن:** منبع تاریخی برای ممیزی، استخراج کنترل‌شده و حفظ سوابق؛ این مخزن محصول قابل انتشار نیست.
+**معماری هدف:** دقیقاً پنج اپلیکیشن مستقل: **ARVAND، ARMIN MARKET، ARIA، LEADORA و ARIANA**.
+**VAYRO و DANA:** هر دو به‌طور کامل از معماری هدف حذف شده‌اند؛ نه اپ مادر هستند، نه محصول مستقل، نه مرکز فرماندهی مشترک و نه وابستگی اجباری.
 
-VAYRO is the Persian-first, mobile-first mother application and platform for eleven independently governed specialist products. The application name shown to users is **VAYRO / وایرو** only.
+این مخزن `gavad54/zelmira-one-` فقط برای حفظ تاریخچه و بررسی برگشت‌پذیر کدهای قابل استفاده نگهداری می‌شود. وجود کد، نام، سرویس یا سند تاریخی در این مخزن مجوز احیای VAYRO یا DANA نیست. هیچ مخزن، داده، سرویس، volume، secret یا سابقه‌ای با این تغییر مستنداتی حذف نمی‌شود.
 
-## Approved product family
+## پنج محصول مستقل و مالکیت قابلیت‌ها
 
-| Product | Domain |
+| محصول | مالکیت دامنه |
 |---|---|
-| ARVAND | International trade, import and export |
-| CHARSU | Marketplace and commerce network |
-| GANJINEH | Digital stores and e-commerce |
-| NEGAH | Creative studio and content production |
-| SEPEHR | Cloud and digital infrastructure |
-| NAMA | Website and landing-page builder |
-| PAYAM | Marketing and customer growth |
-| LEADORA | Distribution, sales, inventory and commercial operations |
-| ARIANA | Accounting, finance and ERP |
-| ARIA | Social, communications, services and listings — no accounting/ERP |
-| ARMIN MARKET | Buyer requests, supplier quotations and sourcing |
+| **ARVAND** | تجارت B2B بین‌الملل، واردات/صادرات، هویت تجاری، تأمین‌کنندگان، کاتالوگ تجاری، RFQ، پیشنهادها، مذاکره، اسناد تجارت، لجستیک، بازرسی و هوشمندی بازار |
+| **ARMIN MARKET** | بازارگاه عمومی چندفروشنده، خریدار/فروشنده، آگهی و کاتالوگ، غرفه/فروشگاه، درخواست خرید، پیشنهاد، سبد، سفارش، موجودی، تحویل، moderation و اختلافات |
+| **ARIA** | دستیار و فضای کار دیجیتال، صوت، وظایف/پروژه، دانش و حافظه با کنترل کاربر، تولید خلاق/رسانه، سایت‌ساز، فایل و خدمات دیجیتال، جامعه و ارتباطات |
+| **LEADORA** | فروش، توزیع، CRM، مشتری‌یابی، قیف و تیم فروش، سفارش و موجودی عملیاتی، لجستیک توزیع، کمپین، تقویم و تحلیل بازاریابی و رشد |
+| **ARIANA** | تنها مالک حسابداری، دفترکل، مالی، مالیات، بودجه، خزانه‌داری، دریافتنی/پرداختنی، دارایی، حقوق و ERP |
 
-**DANA is VAYRO's internal AI intelligence and orchestration capability, not a twelfth product.** Product data, authorization and release boundaries remain independent. ARIA must not contain accounting/ERP; ARIANA owns that domain.
+## انتقال قابلیت‌های تاریخی؛ بدون حذف قابلیت یکتا
 
-## Engineering status — 2026-11-26
+- **CHARSU و GANJINEH → ARMIN MARKET:** قابلیت‌های بازارگاه، فروشگاه، غرفه، فهرست کالا، فروش چندفروشنده و گردش خرید/فروش. نام‌های تاریخی اپ مستقل هدف نیستند؛ شناسه‌ها و lineage قابلیت‌ها باید حفظ شوند.
+- **NEGAH و NAMA → ARIA:** تولید محتوا و رسانه، استودیو خلاق، سایت‌ساز، صفحه‌ساز و انتشار وب؛ همراه با قابلیت‌های ذاتی ARIA.
+- **PAYAM → LEADORA:** بازاریابی، CRM، جذب و رشد مشتری، کمپین و تحلیل بازده؛ بدون انتقال دفترکل یا ERP.
+- **قابلیت‌های تجارت خارجی تاریخی → ARVAND:** زنجیره تأمین بین‌المللی، واردات/صادرات، اسناد، پیشنهاد و مذاکره، لجستیک و هوشمندی بازار.
+- **قابلیت‌های مالی تاریخی → ARIANA:** حسابداری، مالیات، دفترکل، بودجه، خزانه‌داری و ERP.
+- **SEPEHR اپ ششم نیست:** نیازهای hosting، cloud runtime، storage، backup، secrets و monitoring باید برای هر محصول به‌صورت مستقل تأمین و کنترل شوند. هیچ زیرساخت یا حساب مدیریتی مشترک اجباری ایجاد نمی‌شود.
+- **RAVENTA اپ مستقل نیست:** الگوهای CRM/جذب/بازاریابی به LEADORA؛ خدمات و پروژه‌های دیجیتال به ARIA؛ مالی و حسابداری به ARIANA؛ تجارت خارجی به ARVAND؛ بازارگاه و فروش کالا به ARMIN MARKET تخصیص می‌یابند.
 
-The main branch now includes:
-- The VAYRO product-family and task-engine foundation.
-- Tenant-scoped conversation APIs, Persian RTL conversation list/detail UI, active/archive views, pagination, full-text search and audited bounded JSON export (5,000-message / 10 MiB caps).
-- DANA conversation context using up to 20 validated USER/ASSISTANT messages, with the user/assistant turn and AI generation persisted transactionally.
-- Provider-neutral encrypted S3-compatible database backup and isolated-restore workflows, plus workflow contract tests and runbooks.
-- A hardened Android WebView wrapper and Gradle debug-build workflow.
+## مراکز مدیریتی و هوش مصنوعی
 
-Exact-head CI and CodeQL passed for the conversation/archive + backup integration and DANA conversation-context changes. Android Gradle compilation passed on the isolated integration branch. These are source/CI checks, not production acceptance, a live backup/restore proof or a security certification.
+هر یک از پنج اپ باید دو بخش مستقل در محدوده همان محصول داشته باشد:
 
-### Live infrastructure and release gates
+1. **مرکز مدیریت مالک:** کاربران و نقش‌ها، تنظیمات، تعرفه، درآمد، گزارش، audit، مدیریت ماژول‌ها و موتورهای درآمدی.
+2. **مرکز فرماندهی هوش مصنوعی همان اپ:** پایش همان محصول، تحلیل، کشف خطا، پیشنهاد اصلاح/ارتقا، اجرای آزمون ایزوله و ثبت شواهد.
 
-- VAYRO-CORE is a dedicated Supabase PostgreSQL 17 project. Its live public schema is not reconciled with the current Prisma migration history: 11 public tables, no registered migration history, no public RLS policies and no dedicated VAYRO runtime roles were observed in the latest read-only audit. Do not run production migrations until an independent encrypted backup and isolated restore are verified.
-- An independent VAYRO Railway project could not be created because the connected Railway account's trial has expired. Existing VAYRO-named services inside ARIA Web and LEADORA are not independent VAYRO hosting and must not be reused.
-- Encrypted S3 backup and isolated-restore workflows are committed, but provider selection, private bucket, protected GitHub Environment secrets/variables, successful encrypted backup and successful restore drill are not yet evidenced.
-- Transactional email adapters and owner license-management foundations exist. Production email delivery, a legally approved payment provider, payment webhooks/reconciliation/refunds and commercial activation are not production-proven.
-- Android WebView source and compile CI exist. An installable APK requires the exact dedicated VAYRO HTTPS URL; real-device tests and owner-controlled release signing remain outstanding. The current compile-only workflow does not publish a test APK.
-- Archive binary upload/download and private object storage, background/bulk export jobs, retention/legal hold and complete DANA streaming/tool orchestration remain incomplete.
-- DANA's provider credentials/model selection are not configured in a dedicated VAYRO runtime. AI billing is explicitly NOT_CONNECTED.
-- The eleven products are not all independently implemented, deployed and acceptance-tested. A catalogue or API contract is not a completed product.
-- Owner UAT, incident/restore rehearsal, endpoint-by-endpoint authorization review, CSP/security review and explicit release approval remain required.
+این دو بخش از نظر رابط، مجوز، دامنه داده و وظیفه جدا هستند. هیچ مرکز فرماندهی سراسری یا سرویس DANA وجود ندارد. AI بدون تأیید مجاز مالک/کاربر حق تغییر Production، پرداخت، حذف داده یا انتشار ندارد.
 
-Customer onboarding, real payments, production data collection and public release must remain disabled until the relevant gates are independently evidenced.
+## اصول استقلال
 
-## Stack
+هر اپ repository، runtime/deployment، database/storage/backup، identity/authorization، secrets، API contracts، billing، observability، test suite و release gates مستقل دارد. قابلیت‌های عمومی مانند Auth، Owner، AI، storage، backup، metering و observability در هر محصول به‌صورت مستقل پیاده‌سازی می‌شوند؛ shared service اجباری ممنوع است. ارتباط بین اپ‌ها اختیاری و فقط از API/event نسخه‌دار، با حداقل دسترسی، idempotency و audit مجاز است.
 
-- Next.js App Router, React and TypeScript
-- PostgreSQL 17 and Prisma
+هر ماژول و موتور درآمدی جدید باید شناسه پایدار، قرارداد نسخه‌دار، مالک داده، مجوز، وابستگی، معیار پذیرش، تست و rollback داشته باشد. مورد جدید ابتدا Draft است و فقط با تأیید مالک فعال می‌شود.
+
+## سوابق و کدهای تاریخی این مخزن
+
+کدهای تاریخی این مخزن شامل اجزایی از خانواده محصول قدیمی، task engine، گفت‌وگو و آرشیو، export، backup/restore، Android wrapper، مجوزدهی و قابلیت‌های AI بوده‌اند. این موارد صرفاً **نامزد ممیزی و استخراج** هستند؛ وجود آن‌ها اثبات نمی‌کند که در یکی از پنج محصول نهایی پیاده‌سازی یا عملیاتی‌اند.
+
+قابلیت‌های عمومی مدیریتی و AI که قبلاً زیر عنوان DANA یا Command Center دسته‌بندی شده‌اند، در صورت مفید و ایمن بودن باید به‌صورت مستقل در محصول مالک بازطراحی یا پیاده‌سازی شوند؛ هیچ کد یا سرویس مشترک اجباری از DANA باقی نمی‌ماند. قابلیت‌های بدون مالک روشن یا تکراری تا تعیین تکلیف در آرشیو حفظ می‌شوند.
+
+هر جزء پیش از انتقال باید از نظر مالکیت محصول، وابستگی‌ها، جریان داده، مجوز نرم‌افزاری، امنیت، tenant isolation، API contract و امکان rollback بررسی شود. سپس فقط از طریق PR مستقل در مخزن محصول مقصد منتقل و با تست‌های همان محصول اثبات شود.
+
+## محدودیت‌های عملیات
+
+این مخزن تاریخی است و نباید به‌عنوان runtime یا مبنای انتشار استفاده شود. این سند مجوز merge، deploy، تغییر دیتابیس زنده، migration، secrets، پرداخت، هزینه‌کرد، DNS یا حذف فیزیکی هیچ منبعی نیست. هیچ سابقه، قابلیت یا داده‌ای صرفاً به‌دلیل تغییر معماری حذف نمی‌شود.
+
+## Stack تاریخی
+
+- Next.js App Router، React و TypeScript
+- PostgreSQL و Prisma
 - Zod input validation
-- GitHub Actions CI, CodeQL and isolated PostgreSQL integration tests
-- Android WebView wrapper with Gradle / Java 17 / Android SDK 35
+- GitHub Actions CI، CodeQL و isolated PostgreSQL integration tests
+- Android WebView wrapper با Gradle / Java
 - Provider-neutral S3-compatible encrypted backup workflow
 
-## Local development
+## توسعه و آزمون تاریخی
 
-1. Install Node.js 22 or later and PostgreSQL 17.
-2. Copy `.env.example` to `.env` and configure a private development `DATABASE_URL`.
-3. Run `npm ci`.
-4. Run `npm run db:generate`.
-5. Run `npm run dev`.
+دستورهای زیر صرفاً برای بررسی کد تاریخی در محیط ایزوله‌اند:
 
-## Commands
-
+- `npm ci`
 - `npm test`
 - `npm run test:integration`
 - `npm run lint`
 - `npm run typecheck`
 - `npm run build`
 - `npm run db:validate`
-- `npm run db:migrate:deploy` — only after schema reconciliation, independent backup, verified restore and an approved migration plan.
 
-Never commit secrets, production credentials, signing keys, customer data or backups.
+هیچ دستور migration روی محیط زنده از این مخزن اجرا نشود. هرگز secrets، credentials، signing keys، داده مشتری یا backup را commit نکنید.
+
+
+## ممیزی مهاجرت پنج اپ مستقل
+
+وضعیت موجودی 842 ردیفی، 583 ردیف نگاشت پیشنهادی، 167 مورد بازبینی، 92 الگوی مستقل و گیت‌های هر محصول در [گزارش وضعیت مهاجرت پنج اپ](docs/FINAL_FIVE_APP_MIGRATION_STATUS_2026-12-04_FA.md) ثبت شده است. این گزارش هیچ موردی را بدون تأیید مالک عملیاتی یا منتقل‌شده اعلام نمی‌کند.
