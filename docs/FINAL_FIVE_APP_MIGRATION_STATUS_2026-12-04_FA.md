@@ -111,6 +111,32 @@ VAYRO و DANA در معماری هدف وجود ندارند. این مخزن ف
 
 PRهای مشخصاً مربوط به مادر VAYRO، کنترل‌پلین مشترک یا runtime DANA بسته شده‌اند تا به‌عنوان مسیر ادغام فعال باقی نمانند. تاریخچه کد و diffها در GitHub حفظ شده‌اند و حذف فیزیکی انجام نشده است. patchهای عمومی امنیتی/وابستگی به‌عنوان نامزد قابل انتقال باقی می‌مانند.
 
+## 7. ممیزی فقط‌خواندنی زیرساخت زنده — 2026-12-04
+
+### Railway
+در حساب متصل فقط دو پروژهٔ قابل مشاهده وجود دارد: ARIA Web و LEADORA. پروژهٔ مستقل برای ARVAND، ARIA، ARIANA یا ARMIN MARKET در این فهرست مشاهده نشد.
+
+- ARIA Web / production:
+  - سرویس aria-web در وضعیت live-with-staged-changes است؛ آخرین deployment ثبت‌شده FAILED در 2026-11-09 است.
+  - 4 تغییر staged برای سرویس زنده وجود دارد.
+  - یک سرویس تاریخی با نام VAYRO در وضعیت staged-create است؛ source آن مخزن آرشیوی و branch قدیمی brand/vayro-name-only است.
+  - مجموع patch محیط 7 تغییر staged دارد؛ هیچ volume متصل نیست.
+- LEADORA / production:
+  - سرویس تاریخی VAYRO هنوز وجود دارد؛ آخرین deployment آن FAILED در 2026-11-09 است.
+  - سرویس leadora-web در وضعیت live-with-staged-changes است؛ 6 تغییر staged دارد و deployment موفق/جدید در خروجی این ممیزی ثبت نشده است.
+  - volume زنده leadora-data با ظرفیت 500MB به /data متصل است.
+  - مجموع patch محیط 6 تغییر staged دارد.
+
+### Supabase
+پروژهٔ تاریخی VAYRO-CORE با شناسه wdqhdnhpgxhmmfeyxwxr هنوز ACTIVE_HEALTHY و PostgreSQL 17.11 است.
+
+- 11 جدول public مشاهده شد؛ RLS روی هر 11 جدول فعال است.
+- 0 migration ثبت‌شده وجود دارد.
+- 0 policy برای RLS وجود دارد؛ lint یازده هشدار RLS enabled without policy گزارش می‌کند.
+- در snapshot ممیزی، هر 11 جدول صفر ردیف داشتند؛ این فقط وضعیت شمارش فعلی است و جایگزین backup/restore proof نیست.
+
+**تعیین تکلیف:** این سرویس‌ها و پروژه‌ها منابع تاریخی‌اند و دیگر جزو معماری هدف نیستند. تا زمان تأیید جداگانهٔ مالک، هیچ staged change اعمال، deployment انجام، سرویس rename/delete، volume حذف یا دیتابیس تغییر داده نمی‌شود. ابتدا باید مالکیت داده، export، backup مستقل، restore ایزوله و مقصد هر قابلیت اثبات شود.
+
 ## 7. گیت‌های ممنوع تا تأیید جداگانه
 
 - هیچ merge، production deploy، migration زنده، تغییر secrets/access، DNS یا هزینه‌کرد انجام نشده است.
