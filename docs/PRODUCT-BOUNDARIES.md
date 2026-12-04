@@ -1,35 +1,103 @@
-# Product boundaries — approved VAYRO baseline v1.0
+# مرزبندی معماری نهایی — پنج اپلیکیشن مستقل
 
-VAYRO is the mother application and platform governance surface. The family contains exactly eleven independently governed products. DANA is a central AI/orchestration capability, not a twelfth product.
+**تصمیم مالک:** 2026-12-04  
+**وضعیت:** مبنای معماری هدف؛ پیاده‌سازی و انتشار باید برای هر اپ با شواهد مستقل اثبات شود.
+**جایگزین می‌کند:** هر سند قدیمی که VAYRO را محصول مادر یا DANA را مرکز فرماندهی مشترک تعریف می‌کند.
 
-| Product | Domain | Explicit exclusions / ownership boundary |
+## 1. ساختار قطعی
+
+فقط پنج اپلیکیشن مستقل در معماری هدف وجود دارد:
+
+1. **ARVAND**
+2. **ARMIN MARKET**
+3. **ARIA**
+4. **LEADORA**
+5. **ARIANA**
+
+**VAYRO و DANA کاملاً خارج از معماری هدف‌اند.** هیچ اپ مادر، اپ ششم، هویت مشترک اجباری، دیتابیس مشترک اجباری، runtime مشترک اجباری یا مرکز فرماندهی سراسری ایجاد نشود. این تصمیم حذف معماری و نقش محصولی آن‌هاست؛ حذف فیزیکی مخزن، کد، داده، سرویس، volume، secret یا سوابق فقط پس از ممیزی جداگانه و مجوز صریح مجاز است.
+
+## 2. مالکیت دامنه و مرزهای غیرقابل‌نقض
+
+| اپ | دامنه مالکیت | موارد خارج از مالکیت |
 |---|---|---|
-| VAYRO | Mother app, identity, tenant access, governance, licensing, shared platform services and Command Center | Does not absorb product-private databases or business rules |
-| ARVAND | International trade, import and export | Owns trade workflows; not other products' data |
-| CHARSU | General marketplace and commerce network | Does not own other products' data |
-| GANJINEH | Digital stores and e-commerce | Independent storefront and commerce domain |
-| NEGAH | Creative studio and digital production | Independent creative production domain |
-| SEPEHR | Cloud and digital infrastructure | Privileged infrastructure controls remain isolated |
-| NAMA | Website, landing-page and page builder | Independent publishing/site domain |
-| PAYAM | Marketing and customer growth | Consent-aware campaigns; referral rewards require verified real sales |
-| LEADORA | Distribution, sales, inventory and commercial operations | Not the accounting/ERP system of record |
-| ARIANA | Accounting, finance and ERP | Sole product boundary for accounting and ERP; remains separate from ARIA |
-| ARIA | Social, communications, services and listings | No accounting, finance-ledger or ERP modules |
-| ARMIN MARKET | Buyer requests, supplier quotations and sourcing | Does not assume custody of buyer/supplier payments |
+| **ARVAND** | تجارت B2B بین‌الملل، واردات/صادرات، هویت تجاری، شبکه تأمین، کاتالوگ تجاری، RFQ، پیشنهاد و مقایسه، مذاکره، اسناد تجاری، مسیر/لجستیک، بازرسی، کیفیت و هوشمندی بازار | دفترکل و ERP؛ بازارگاه عمومی چندفروشنده |
+| **ARMIN MARKET** | بازارگاه چندفروشنده، خریدار/فروشنده، onboarding، آگهی و کاتالوگ، غرفه/فروشگاه، درخواست خرید، پیشنهاد، سبد، سفارش، موجودی بازارگاه، تحویل، moderation و اختلافات | حسابداری/دفترکل/مالیات/ERP؛ تجارت خارجی تخصصی |
+| **ARIA** | دستیار و فضای کار دیجیتال، صوت، وظایف و پروژه، دانش و حافظه تحت کنترل کاربر، تولید محتوا/رسانه، استودیو خلاق، سایت‌ساز/صفحه‌ساز، فایل، خدمات دیجیتال، جامعه و ارتباطات | حسابداری/مالیات/ERP؛ بازارگاه عمومی چندفروشنده؛ CRM و توزیع تجاری؛ تجارت خارجی |
+| **LEADORA** | فروش، توزیع، CRM، مشتری‌یابی، قیف و تیم فروش، سفارش و موجودی عملیاتی، لجستیک توزیع، کمپین، تقویم، بازاریابی و رشد | دفترکل/حسابداری/مالیات/ERP؛ بازارگاه عمومی چندفروشنده |
+| **ARIANA** | تنها مالک حسابداری، دفترکل دوبل، اسناد مالی، تراز آزمایشی، دریافتنی/پرداختنی، نقد و بانک، درآمد/هزینه، بودجه، خزانه‌داری، دارایی، حقوق، مالیات، چندارزی و ERP | شبکه اجتماعی، بازارگاه عمومی، توزیع/CRM عملیاتی و تجارت خارجی |
 
-## DANA classification
+## 3. نگاشت قابلیت‌های تاریخی
 
-DANA is VAYRO's internal AI intelligence, analysis and orchestration capability, surfaced through the Command Center. It is not an independently counted product. All DANA access to product data/actions must use scoped identities, normal authorization, explicit approval for consequential actions and audit records.
+| نام/منبع تاریخی | مقصد نهایی | قاعده |
+|---|---|---|
+| CHARSU | ARMIN MARKET | قابلیت‌های بازارگاه و تجارت عمومی منتقل/بازپیاده‌سازی شوند؛ اپ مستقل باقی نمی‌ماند |
+| GANJINEH | ARMIN MARKET | قابلیت‌های فروشگاه، غرفه، کاتالوگ و فروش آنلاین حفظ شوند |
+| NEGAH | ARIA | استودیو خلاق، تولید محتوا و رسانه حفظ شوند |
+| NAMA | ARIA | سایت‌ساز، صفحه‌ساز و انتشار وب حفظ شوند |
+| PAYAM | LEADORA | بازاریابی، CRM، جذب مشتری، کمپین و تحلیل رشد حفظ شوند |
+| SEPEHR | زیرساخت مستقل هر اپ | اپ ششم نیست؛ هر اپ زیرساخت، storage، backup، hosting، secrets و monitoring مستقل دارد |
+| RAVENTA | توزیع قابلیت بر اساس دامنه | CRM/بازاریابی → LEADORA؛ خدمات دیجیتال → ARIA؛ مالی → ARIANA؛ تجارت خارجی → ARVAND؛ بازارگاه → ARMIN MARKET |
+| قابلیت‌های تجارت خارجی آرشیو | ARVAND | اسناد، تأمین، RFQ، مذاکره، لجستیک و هوشمندی بازار |
+| قابلیت‌های مالی آرشیو | ARIANA | دفترکل، مالیات، بودجه، خزانه‌داری و ERP |
+| قابلیت‌های عمومی گفت‌وگو/آرشیو/وظایف | مالکیت موردی | فقط پس از تعیین مالک داده، کاربرد و مرز امنیتی؛ انتقال خودکار ممنوع |
+| قابلیت‌های مدیریتی/AI سابق DANA | مرکزهای مستقل همان اپ | قابلیت مفید باید در هر اپ به‌صورت مستقل و scoped پیاده‌سازی شود؛ DANA runtime یا shared service باقی نمی‌ماند |
 
-## Command Center and Future Development Lab
+هیچ قابلیت یکتایی صرفاً به‌خاطر حذف نام قدیمی حذف نمی‌شود. شناسه canonical، source lineage، قراردادها، وابستگی‌ها و شواهد باید حفظ شوند. هر مورد مبهم یا دارای مالکیت دوگانه در وضعیت REVIEW_REQUIRED باقی می‌ماند تا تعیین تکلیف شود.
 
-The Command Center governs the portfolio, access, commercial operations, integrations, security/audit, backup/recovery and release evidence. The Future Development Lab handles idea intake, duplication/scope checks, impact analysis, design proposals, isolated prototypes, automated tests, security review, owner decision, staged rollout and rollback. It must not write directly to production or bypass product release gates.
+## 4. دو مرکز اختصاصی در هر اپ
 
-## Integration rules
-- Each of the eleven products retains independently governed domain logic, data ownership, authorization and release evidence.
-- Each product remains independently deployable where its deployment model supports it.
-- Shared login or navigation does not imply shared database ownership.
-- Cross-product communication uses reviewed, versioned APIs/events, scoped service identities, idempotency, correlation IDs and audit logging.
-- Shared platform services do not directly query or mutate another product's private tables.
-- No production data migration without an independently verified backup, mapping, dry run, reviewed plan and rollback/forward-repair strategy.
-- No product capability may be removed, merged or silently reclassified without an audit and explicit owner approval where scope, data ownership or irreversible behavior changes.
+هر پنج اپ دو بخش جداگانه و مستقل دارد:
+
+### 4.1 مرکز مدیریت مالک
+- هویت مالک، کاربران، نقش‌ها و دسترسی‌ها
+- تنظیمات محصول و سیاست‌ها
+- تعرفه، مجوز، درآمد و گزارش‌های تجاری
+- audit log و مدیریت رخدادها
+- مدیریت ماژول‌ها و موتورهای درآمدی جدید
+- امکان ثبت Draft و فعال‌سازی فقط با تأیید مالک
+
+### 4.2 مرکز فرماندهی هوش مصنوعی همان اپ
+- پایش فقط همان اپ و وابستگی‌های مجاز آن
+- تحلیل خطا، تشخیص ناهنجاری و پیشنهاد اصلاح
+- پیشنهاد ارتقا و تحلیل اثر تغییر
+- اجرای تست/شبیه‌سازی در محیط ایزوله
+- گزارش شواهد، audit و rollback plan
+- اجرای عملیات حساس فقط با مجوز و تأیید انسانی لازم
+
+این دو مرکز از نظر رابط، نقش، permission، دامنه داده و وظیفه جدا هستند. مرکز هوش مصنوعی یک اپ حق مشاهده یا تغییر داده خصوصی اپ دیگر را ندارد. هیچ DANA مشترکی وجود ندارد.
+
+## 5. استقلال فنی الزامی
+
+هر اپ باید مالک و کنترل‌کننده مستقل این اجزا باشد:
+
+- repository و چرخه توسعه/PR/release
+- runtime، deployment، domain و monitoring
+- database، storage، backup و restore
+- identity، authentication، session، authorization و tenant isolation
+- API و قراردادهای نسخه‌دار
+- secrets و کلیدهای اختصاصی
+- مرکز مدیریت مالک و مرکز AI مختص همان اپ
+- billing، licensing و revenue records مربوط به همان اپ
+- CI، security checks، تست‌ها، release gates و rollback
+
+قابلیت مشابه در چند اپ باید در هر اپ جداگانه پیاده‌سازی و نگهداری شود. shared service اجباری، دسترسی مستقیم به دیتابیس اپ دیگر یا هویت سراسری اجباری ممنوع است. ارتباط بین اپ‌ها فقط اختیاری و از API/event نسخه‌دار، با هویت سرویس محدود، حداقل دسترسی، idempotency، correlation ID و audit مجاز است.
+
+## 6. قواعد حفظ، ممیزی و انتقال
+
+1. تمام کد، داده، شناسه، قرارداد، فایل، آرشیو و سوابق تاریخی تا تعیین تکلیف حفظ شوند.
+2. ابتدا inventory و crosswalk کامل منبع → قابلیت → مالک نهایی ساخته شود.
+3. هر قابلیت با وضعیت‌های ROUTED، REVIEW_REQUIRED، DUPLICATE_CANDIDATE، NOT_FOUND یا RETAIN_IN_ARCHIVE طبقه‌بندی شود.
+4. انتقال فقط پس از بررسی مالکیت داده، dependency graph، data flow، مجوز نرم‌افزاری، امنیت، tenant isolation و rollback انجام شود.
+5. هر انتقال در PR مستقل مخزن مقصد با تست unit، contract، integration و E2E متناسب انجام شود.
+6. هیچ انتقالی نباید به حذف قابلیت یا شکستن API/شناسه‌های قبلی منجر شود؛ migration باید قابل بازگشت باشد.
+7. قابلیت‌های بدون مالک مشخص در آرشیو می‌مانند؛ به‌زور به محصولی نامرتبط تخصیص داده نمی‌شوند.
+
+## 7. معیار استقلال و انتشار
+
+وجود README، کاتالوگ، PR یا CI موفق به‌تنهایی استقلال یا آمادگی انتشار را ثابت نمی‌کند. برای هر اپ باید شواهد exact SHA از repository، runtime/deployment مستقل، database/storage، auth/authorization و tenant isolation، API contract، backup و restore، security checks، تست end-to-end، Android/device validation در صورت کاربرد، UAT مالک و rollback موجود باشد.
+
+تا زمان ارائه شواهد لازم، وضعیت هر معیار UNVERIFIED یا BLOCKED است؛ درصد پیشرفت یا ادعای عملیاتی بودن بدون شواهد منتشر نشود.
+
+## 8. محدودیت اختیار
+
+این سند به‌تنهایی مجوز merge، deploy، migration، تغییر دیتابیس زنده، تغییر secrets/access، DNS، فعال‌سازی پرداخت، هزینه‌کرد یا حذف فیزیکی مخزن/داده/سرویس/volume نیست. هر اقدام حساس به مجوز جداگانه نیاز دارد.
