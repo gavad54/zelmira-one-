@@ -74,14 +74,14 @@ VAYRO و DANA در معماری هدف وجود ندارند. این مخزن ف
 
 | محصول/مخزن | PR | وضعیت قابل اتکا | محدودیت |
 |---|---|---|---|
-| آرشیو تاریخی | #84 | مستندات معماری پنج‌اپ؛ Draft و unmerged | CI کامل تا رفع audit وابستگی‌های قدیمی قابل تأیید نیست؛ CodeQL روی یک head قبلی موفق بوده و هر head جدید نیازمند اجرای مجدد است |
+| آرشیو تاریخی | #84 | معماری پنج‌اپ + patch امنیتی وابستگی؛ Draft و unmerged | روی HEAD `d92b314c77aa401c6a21fa7de912cf5da0bfca11`: VAYRO CI run `47312486066` موفق، npm lockfile run `47312486131` موفق، CodeQL run `47312486234` موفق؛ `npm audit` صفر آسیب‌پذیری گزارش کرد. این فقط CI شاخه است، نه مجوز merge یا انتشار |
 | ARVAND | آرشیو #13 | مشخصات محصول و ماژول‌ها به معماری مستقل اصلاح شده | مخزن مستقل ARVAND در جست‌وجوی GitHub پیدا نشد؛ runtime مستقل اثبات نشده |
 | ARIA | #3 | exact-head CI و CodeQL موفق در شاخه engineering | شاخه بزرگ و مبتنی بر شاخه مهندسی؛ merge مستقیم به main مجاز نیست |
 | ARIA | #11 | مراکز مالک/AI در شاخه جدا | 1,529 commit ahead و 3 behind در بررسی قبلی؛ باید تغییرات محدود روی main تازه استخراج شوند |
 | ARIA | #13 | سند معماری پنج اپ | CI به‌علت نبود backend/modules در base/main شکست خورده؛ dependency با PR #3 حل‌نشده |
 | ARIANA | #3 | Owner/AI و accounting API CI موفق | حسابداری پایه است، ERP/Tax کامل نیست |
 | ARIANA | #5 | مستندات معماری مستقل | Draft، بدون تغییر runtime |
-| LEADORA | #56 | مرکز مالک، migration نسخه‌دار، JSON snapshot restore و tenant-scoped owner membership در حال تکمیل | CI روی head جدید هنوز در حال اجرا؛ حسابداری تاریخی تا parity در ARIANA باقی می‌ماند |
+| LEADORA | #56 | مرکز مالک، migration نسخه‌دار، JSON snapshot restore و tenant-scoped owner membership | روی HEAD `6e3ab4a28ba8c7080fe6f248bd66cdf8d930bbae`: CI run `47278391060` و regression/security run `47278391042` موفق؛ 113 آزمون passed و 2 warning. حسابداری تاریخی تا parity در ARIANA باقی می‌ماند |
 | LEADORA | #58 | مستندات معماری مستقل | Draft، بدون تغییر runtime |
 | ARMIN MARKET | #5 | backend بازارگاه و مرکز مالک/AI؛ CI قبلی موفق | Android client هنوز به APIهای buyer/seller متصل و E2E نشده؛ پرداخت/حمل/بازپرداخت ناموجود یا unverified |
 | ARMIN MARKET | #7 | مستندات معماری مستقل | Draft، بدون تغییر runtime |
@@ -101,7 +101,7 @@ VAYRO و DANA در معماری هدف وجود ندارند. این مخزن ف
 - کاتالوگ و registry به‌تنهایی اثبات پیاده‌سازی کامل نیستند.
 
 ### ARIANA
-- API فعلی حسابداری پایه، دفترکل کامل، صورت‌های مالی، دوره‌بندی، برگشت سند، مالیات و parity با LEADORA را هنوز ثابت نمی‌کند.
+- API فعلی حسابداری پایه شامل سرفصل حساب، ثبت سند متوازن و تراز آزمایشی است؛ صورت سود و زیان، چرخهٔ پیش‌نویس/تأیید، اسناد خودکار فروش/هزینه/دریافت/پرداخت، ورود CSV، برگشت سند، بستن دوره، مالیات و parity کامل با LEADORA هنوز پیاده‌سازی/اثبات نشده‌اند.
 
 ### ARMIN MARKET
 - backend API موجود بودن به معنی اتصال Android client نیست.
@@ -120,7 +120,7 @@ PRهای مشخصاً مربوط به مادر VAYRO، کنترل‌پلین م�
   - سرویس aria-web در وضعیت live-with-staged-changes است؛ آخرین deployment ثبت‌شده FAILED در 2026-11-09 است.
   - سرویس aria-web در گزارش runtime با Healthcheck failure متوقف است؛ مسیر healthcheck روی پورت برنامه پاسخ 200 نداده است.
   - یک سرویس تاریخی با نام VAYRO در وضعیت staged-create است؛ source آن مخزن آرشیوی و branch قدیمی brand/vayro-name-only است.
-  - patch محیط STAGED است؛ ابزار وضعیت 2 resource update pending را گزارش می‌کند؛ هیچ volume متصل نیست.
+  - patch محیط STAGED با 7 تغییر (4 تغییر برای سرویس زنده و 3 مورد برای سرویس staged-create)؛ هیچ volume متصل نیست.
 - LEADORA / production:
   - سرویس تاریخی VAYRO هنوز وجود دارد؛ آخرین deployment آن FAILED در 2026-11-09 است.
   - سرویس leadora-web در وضعیت live-with-staged-changes است؛ 6 تغییر staged دارد و deployment موفق/جدید در خروجی این ممیزی ثبت نشده است.
@@ -132,7 +132,7 @@ PRهای مشخصاً مربوط به مادر VAYRO، کنترل‌پلین م�
 
 - 11 جدول public مشاهده شد؛ RLS روی هر 11 جدول فعال است.
 - 0 migration ثبت‌شده وجود دارد.
-- 0 policy برای RLS وجود دارد؛ lint یازده هشدار RLS enabled without policy گزارش می‌کند.
+- شمارش مستقیم `pg_policies` برای schema عمومی، 0 policy را نشان داد. ابزار `get_issues` در این بررسی issue ثبت نکرد؛ بااین‌حال نبود policy یعنی دسترسی مجاز به داده از مسیر RLS تعریف نشده و باید پیش از هر استفادهٔ عملیاتی تعیین تکلیف شود.
 - در snapshot ممیزی، هر 11 جدول صفر ردیف داشتند؛ این فقط وضعیت شمارش فعلی است و جایگزین backup/restore proof نیست.
 
 **تعیین تکلیف:** این سرویس‌ها و پروژه‌ها منابع تاریخی‌اند و دیگر جزو معماری هدف نیستند. تا زمان تأیید جداگانهٔ مالک، هیچ staged change اعمال، deployment انجام، سرویس rename/delete، volume حذف یا دیتابیس تغییر داده نمی‌شود. ابتدا باید مالکیت داده، export، backup مستقل، restore ایزوله و مقصد هر قابلیت اثبات شود.
