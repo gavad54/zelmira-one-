@@ -118,9 +118,9 @@ PRهای مشخصاً مربوط به مادر VAYRO، کنترل‌پلین م�
 
 - ARIA Web / production:
   - سرویس aria-web در وضعیت live-with-staged-changes است؛ آخرین deployment ثبت‌شده FAILED در 2026-11-09 است.
-  - 4 تغییر staged برای سرویس زنده وجود دارد.
+  - سرویس aria-web در گزارش runtime با Healthcheck failure متوقف است؛ مسیر healthcheck روی پورت برنامه پاسخ 200 نداده است.
   - یک سرویس تاریخی با نام VAYRO در وضعیت staged-create است؛ source آن مخزن آرشیوی و branch قدیمی brand/vayro-name-only است.
-  - مجموع patch محیط 7 تغییر staged دارد؛ هیچ volume متصل نیست.
+  - patch محیط STAGED است؛ ابزار وضعیت 2 resource update pending را گزارش می‌کند؛ هیچ volume متصل نیست.
 - LEADORA / production:
   - سرویس تاریخی VAYRO هنوز وجود دارد؛ آخرین deployment آن FAILED در 2026-11-09 است.
   - سرویس leadora-web در وضعیت live-with-staged-changes است؛ 6 تغییر staged دارد و deployment موفق/جدید در خروجی این ممیزی ثبت نشده است.
