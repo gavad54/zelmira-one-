@@ -2,25 +2,18 @@ export const VAYRO_PRODUCTS = Object.freeze([
   {
     name: "VAYRO",
     fa: "وایرو",
-    detail: "پلتفرم مستقل مدیریت، هوش مصنوعی، عملیات و خدمات دیجیتال",
+    detail: "پلتفرم مستقل مدیریت، خدمات دیجیتال و عملیات وایرو",
     tag: "پلتفرم مستقل",
     status: "در حال توسعه؛ انتشار عملیاتی تأیید نشده",
     statusClass: "planned"
   }
 ]);
 
-// Historical product identities are preserved in archives and existing data,
-// but are not active products or runtime dependencies of this VAYRO repository.
+// Historical product identities remain in archives and existing data.
+// They are not active products or runtime dependencies of this repository.
 export const INDEPENDENT_PRODUCTS = Object.freeze([]);
 
-export const VAYRO_CAPABILITIES = Object.freeze([
-  {
-    name: "DANA",
-    fa: "دانا",
-    detail: "مرکز فرماندهی هوش مصنوعی داخلی برای تحلیل، نظارت و هماهنگی کنترل‌شده",
-    href: "/dana/ai-workspace",
-    status: "قابلیت داخلی VAYRO؛ نه محصول مستقل"
-  }
-]);
+// No out-of-scope internal capability is exposed in the active VAYRO directory.
+export const VAYRO_CAPABILITIES = Object.freeze([]);
 
 export const ALL_PRODUCTS = VAYRO_PRODUCTS;
