@@ -51,14 +51,15 @@
 | #86 | OPEN / DRAFT / UNMERGED | سند تصمیم احیای مستقل VAYRO؛ سند تصمیم است، نه پیاده‌سازی. |
 | #87 | OPEN / DRAFT / UNMERGED | ممیزی پایه زنده و Runbook پشتیبان‌گیری؛ CI روی head دقیق شکست خورد. |
 | #89 | OPEN / DRAFT / UNMERGED | تک‌محصولی‌کردن کاتالوگ و رابط مالک؛ head دقیق `8e15da670ed60e60419f3d077e093d7d3365af8d` اجرای CI ثبت‌شده ندارد. |
-| #90 | OPEN / DRAFT / UNMERGED | اصلاح مرز فعال VAYRO و حذف قابلیت خارج از محدوده از کاتالوگ فعال؛ شامل تغییرات انباشته #78 و #89 است؛ head فعلی در زمان گزارش `bb6e4e7cf2a5275aa0f2ace0ce6dce245d3b5443`. |
+| #90 | OPEN / DRAFT / UNMERGED | اصلاح مرز فعال VAYRO و حذف قابلیت خارج از محدوده از کاتالوگ فعال؛ شامل تغییرات انباشته #78 و #89 است؛ head آزموده‌شده `db14b85e150e20a1afc82614ef6399ece4ad9e0d`. |
 
 ### جزئیات CI
 
 - PR #78، اجرای `48934099069`، job `150503125518`: تمام ۳۲ مرحله اصلی موفق شدند؛ شامل ممیزی وابستگی، تست واحد، تولید/اعتبارسنجی Prisma، نقش‌های کم‌اختیار، migration روی PostgreSQL ایزوله، پوشش RLS در CI، تست Worker/Scheduler، lint، typecheck، build، Docker و integration.
 - PR #87، اجرای `48934329263`، job `150503876959`: در مرحله `npm audit --audit-level=moderate` متوقف شد؛ گزارش همان اجرا ۲ آسیب‌پذیری، شامل ۱ High و ۱ Critical، ثبت کرد. مراحل تست، build و integration پس از آن اجرا نشدند. CodeQL آن PR موفق بود، اما این موفقیت شکست dependency audit را جبران نمی‌کند.
 - PR #89: برای head دقیق آن اجرای CI تأییدشده‌ای در دسترس نبود.
-- PR #90: تست‌های هدفمند در محیط محلی با Node.js اجرا شدند؛ ابتدا مرحله RED پنج شکست مورد انتظار داشت و پس از اصلاح کد مرحله GREEN با ۱۰ تست موفق و صفر شکست پایان یافت. برای head این PR اجرای GitHub Actions در دسترس نبود؛ بنابراین نتیجه محلی را به CI کامل تعمیم نمی‌دهیم.
+- PR #90، head دقیق `db14b85e150e20a1afc82614ef6399ece4ad9e0d`: lockfile validation (`48936873397`) موفق، CodeQL (`48936873485`) موفق و VAYRO CI (`48936873400`) موفق شدند. job اصلی CI تمام ۳۶ مرحله را با صفر شکست پشت سر گذاشت؛ شامل dependency audit، unit، Prisma، نقش‌ها و migrationهای PostgreSQL ایزوله، RLS، Worker/Scheduler، lint، typecheck، production build، Docker و integration.
+- تست‌های هدفمند محلی PR #90 نیز ۱۰/۱۰ موفق شدند. این شواهد فقط همان commit و محیط CI را تأیید می‌کنند؛ DB زنده، hosting، backup/restore، UAT و آمادگی انتشار را ثابت نمی‌کنند.
 
 ## ۵. اصلاح واقعی انجام‌شده در این نوبت
 
@@ -71,7 +72,7 @@
 - فایل‌ها و داده‌های تاریخی خارج از محدوده حذف یا تغییر داده نشدند.
 - تست‌های هدفمند محلی: ۱۰ PASS، صفر FAIL.
 
-این تغییر در PR #90 باز و ادغام‌نشده است. چون CI کامل روی head فعلی ثبت نشده، این اصلاح هنوز «آماده انتشار» یا «ادغام‌شده» محسوب نمی‌شود.
+این تغییر در PR #90 باز و ادغام‌نشده است. CI و CodeQL روی head آزموده‌شده `db14b85e150e20a1afc82614ef6399ece4ad9e0d` موفق شده‌اند؛ با این حال PR هنوز merge نشده و این موفقیت‌ها به معنی آمادگی production یا تجاری نیستند.
 
 ## ۶. ممیزی هسته نرم‌افزاری VAYRO
 
@@ -235,4 +236,7 @@
 - PR #89: https://github.com/gavad54/zelmira-one-/pull/89
 - PR #90: https://github.com/gavad54/zelmira-one-/pull/90
 - CI موفق PR #78: https://github.com/gavad54/zelmira-one-/actions/runs/48934099069
+- CI موفق PR #90: https://github.com/gavad54/zelmira-one-/actions/runs/48936873400
+- CodeQL موفق PR #90: https://github.com/gavad54/zelmira-one-/actions/runs/48936873485
+- Lockfile validation PR #90: https://github.com/gavad54/zelmira-one-/actions/runs/48936873397
 - CI ناموفق PR #87: https://github.com/gavad54/zelmira-one-/actions/runs/48934329263
