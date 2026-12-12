@@ -3,7 +3,7 @@
 **Last reviewed:** 2026-12-12  
 **Release decision:** `ENGINEERING IN PROGRESS — NOT OPERATIONAL — NOT COMMERCIALIZED — DEPLOYMENT BLOCKED`
 
-این سند مرجع جاری وضعیت انتشار است. گزارش جزئی ممیزی در [VAYRO Historical Requirements and Delivery Audit](audits/VAYRO-HISTORICAL-REQUIREMENTS-AND-DELIVERY-AUDIT-2026-12-12.md) قرار دارد.
+این سند مرجع جاری وضعیت انتشار است. گزارش جزئی ممیزی در [VAYRO Historical Requirements and Delivery Audit](audits/VAYRO-HISTORICAL-REQUIREMENTS-AND-DELIVERY-AUDIT-2026-12-12.md) قرار دارد. نسخه کامل و تاریخی سند قبلی نیز برای ردیابی سوابق در [Archived Release Gates Snapshot](audits/ARCHIVED-RELEASE-GATES-MAIN-SNAPSHOT-2026-12-12.md) حفظ شده است؛ تاریخ‌ها و وضعیت‌های آن مرجع جاری نیستند.
 
 ## 1. Product and ownership boundary
 
