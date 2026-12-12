@@ -1,3 +1,10 @@
+> **CURRENT OWNER DECISION — 2026-12-12 (supersedes historical product-family sections below)**  
+> The active scope of this repository is one independent product: **VAYRO**. Historical multi-product and orchestration designs below are retained for audit/history only; they are not current active products or dependencies. Do not develop or expose out-of-scope capabilities in the active VAYRO catalog. Do not delete historical code/data without explicit approval. VAYRO must own its database, identity/session, authorization, secrets, hosting, storage, operations and release lifecycle independently.  
+>  
+> Current operational evidence: VAYRO-CORE Supabase project is INACTIVE; no independent VAYRO Railway project is visible; the only VAYRO-named service is inside LEADORA and is OFFLINE (service latestDeployment field: FAILED). It has no domains, environment variables or volume; deployment history also contains a REMOVED deployment. VAYRO is not operational or commercialized. See [the 2026-12-12 audit](audits/VAYRO-HISTORICAL-REQUIREMENTS-AND-DELIVERY-AUDIT-2026-12-12.md) and [current release gates](RELEASE-GATES.md).  
+>  
+> Historical content in this file must not override this addendum.
+
 # VAYRO Architecture — Verified Development Baseline
 
 **Reviewed:** 2026-11-26  
@@ -137,7 +144,7 @@ This addendum supersedes the older reviewed-head and deployment snapshots above.
 - PR #54 is the additive conversation/archive slice on head `6801d32110ec54d1f45d32008c6f3cbb1493f739`, based on PR #47. PR #54 remains OPEN/DRAFT/UNMERGED.
 - Exact-head CI [45775706143](https://github.com/gavad54/zelmira-one-/actions/runs/45775706143) and CodeQL [45775705952](https://github.com/gavad54/zelmira-one-/actions/runs/45775705952) both completed successfully on `6801d32110ec54d1f45d32008c6f3cbb1493f739`. These validate the configured isolated CI scope only.
 - Fresh live VAYRO-CORE inspection found 11 public tables, zero applied migrations, zero public RLS policies, zero FORCE-RLS tables, zero expected VAYRO runtime roles and 0/16 checked application-domain tables. The database has not been reconciled with the current Prisma/migration set. No live DDL, role grant or RLS mutation was performed.
-- Fresh Railway inspection found no independent VAYRO project. The only projects are ARIA Web and LEADORA; each has a VAYRO-named service whose latest deployment is FAILED. These projects and their databases/volumes/secrets must not be repurposed for VAYRO.
+- Fresh Railway inspection found no independent VAYRO project. The visible projects are ARIA Web and LEADORA; only LEADORA contains a VAYRO-named service. That service is OFFLINE, its latestDeployment field is FAILED, and it has no domains, variables or volume. Neither project nor its databases/volumes/secrets may be repurposed for VAYRO.
 - PR #54 implements conversation/message/attachment metadata and tenant-scoped archive APIs, but does not complete file upload/download, object storage, export, retention/legal hold, AI streaming/thread orchestration or archive UI.
 - The approved product family contains 11 products; DANA remains an internal VAYRO capability. ARIA remains outside accounting/ERP; ARIANA remains the accounting/ERP product.
 

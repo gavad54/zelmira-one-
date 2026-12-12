@@ -1,70 +1,55 @@
 # وایرو | VAYRO
 
-**INTELLIGENCE. WITHOUT LIMITS.**
+**پلتفرم مستقل مدیریت و خدمات دیجیتال**
 
-VAYRO is the Persian-first, mobile-first mother application and platform for eleven independently governed specialist products. The application name shown to users is **VAYRO / وایرو** only.
+VAYRO تنها محصول فعال این مخزن است. مالکیت، هویت کاربران، سازمان‌ها، داده‌ها، زیرساخت، عملیات و چرخه انتشار آن باید مستقل باشد.
 
-## Approved product family
+## وضعیت فعلی
 
-| Product | Domain |
-|---|---|
-| ARVAND | International trade, import and export |
-| CHARSU | Marketplace and commerce network |
-| GANJINEH | Digital stores and e-commerce |
-| NEGAH | Creative studio and content production |
-| SEPEHR | Cloud and digital infrastructure |
-| NAMA | Website and landing-page builder |
-| PAYAM | Marketing and customer growth |
-| LEADORA | Distribution, sales, inventory and commercial operations |
-| ARIANA | Accounting, finance and ERP |
-| ARIA | Social, communications, services and listings — no accounting/ERP |
-| ARMIN MARKET | Buyer requests, supplier quotations and sourcing |
+**در حال توسعه — عملیاتی و تجاری نشده — انتشار مسدود است.**
 
-**DANA is VAYRO's internal AI intelligence and orchestration capability, not a twelfth product.** Product data, authorization and release boundaries remain independent. ARIA must not contain accounting/ERP; ARIANA owns that domain.
+در مخزن، بخش‌هایی از هسته نرم‌افزاری، احراز هویت، مدیریت مالک، مدیریت tenant، کنترل وظایف، مجوزها و آزمون‌های PostgreSQL ایزوله وجود دارد. این موارد به معنی استقرار مستقل یا آمادگی تولید نیستند.
 
-## Engineering status — 2026-11-26
+آخرین بررسی زنده در ۱۲ دسامبر ۲۰۲۶ نشان داد:
+- پروژه Supabase با نام VAYRO-CORE وضعیت `INACTIVE` دارد؛ بنابراین ممیزی زنده پایگاه داده در آن زمان ممکن نبود.
+- در Railway پروژه مستقلی با نام VAYRO وجود ندارد. تنها سرویس با نام VAYRO در پروژه LEADORA قرار دارد؛ وضعیت سرویس `OFFLINE` و فیلد latest deployment برابر `FAILED` است. هیچ دامنه، متغیر محیطی یا volume اختصاصی برای آن مشاهده نشد. یک deployment تاریخی نیز وضعیت `REMOVED` دارد.
+- backup و restore واقعی production اثبات نشده‌اند.
+- پرداخت زنده، مشتری پرداخت‌کننده، درآمد وصول‌شده و UAT نهایی اثبات نشده‌اند.
 
-The main branch now includes:
-- The VAYRO product-family and task-engine foundation.
-- Tenant-scoped conversation APIs, Persian RTL conversation list/detail UI, active/archive views, pagination, full-text search and audited bounded JSON export (5,000-message / 10 MiB caps).
-- DANA conversation context using up to 20 validated USER/ASSISTANT messages, with the user/assistant turn and AI generation persisted transactionally.
-- Provider-neutral encrypted S3-compatible database backup and isolated-restore workflows, plus workflow contract tests and runbooks.
-- A hardened Android WebView wrapper and Gradle debug-build workflow.
+گزارش جامع: [VAYRO Historical Requirements and Delivery Audit](docs/audits/VAYRO-HISTORICAL-REQUIREMENTS-AND-DELIVERY-AUDIT-2026-12-12.md)
 
-Exact-head CI and CodeQL passed for the conversation/archive + backup integration and DANA conversation-context changes. Android Gradle compilation passed on the isolated integration branch. These are source/CI checks, not production acceptance, a live backup/restore proof or a security certification.
+## مرز معماری
 
-### Live infrastructure and release gates
+- فقط VAYRO محصول فعال این مخزن است.
+- هیچ DB، نشست کاربر، secret، دسترسی مدیر یا منطق حیاتی محصول دیگری نباید به VAYRO قرض داده شود.
+- داده‌ها و فایل‌های تاریخی حفظ می‌شوند؛ حفظ تاریخچه به معنی فعال بودن آن قابلیت‌ها نیست.
+- اتصال‌های آینده فقط با قرارداد نسخه‌دار، هویت سرویس‌به‌سرویس، حداقل دسترسی و audit مجاز هستند.
+- هیچ منبع پولی، migration تولیدی، تغییر secret، merge نهایی یا انتشار عمومی بدون مجوز مالک انجام نمی‌شود.
 
-- VAYRO-CORE is a dedicated Supabase PostgreSQL 17 project. Its live public schema is not reconciled with the current Prisma migration history: 11 public tables, no registered migration history, no public RLS policies and no dedicated VAYRO runtime roles were observed in the latest read-only audit. Do not run production migrations until an independent encrypted backup and isolated restore are verified.
-- An independent VAYRO Railway project could not be created because the connected Railway account's trial has expired. Existing VAYRO-named services inside ARIA Web and LEADORA are not independent VAYRO hosting and must not be reused.
-- Encrypted S3 backup and isolated-restore workflows are committed, but provider selection, private bucket, protected GitHub Environment secrets/variables, successful encrypted backup and successful restore drill are not yet evidenced.
-- Transactional email adapters and owner license-management foundations exist. Production email delivery, a legally approved payment provider, payment webhooks/reconciliation/refunds and commercial activation are not production-proven.
-- Android WebView source and compile CI exist. An installable APK requires the exact dedicated VAYRO HTTPS URL; real-device tests and owner-controlled release signing remain outstanding. The current compile-only workflow does not publish a test APK.
-- Archive binary upload/download and private object storage, background/bulk export jobs, retention/legal hold and complete DANA streaming/tool orchestration remain incomplete.
-- DANA's provider credentials/model selection are not configured in a dedicated VAYRO runtime. AI billing is explicitly NOT_CONNECTED.
-- The eleven products are not all independently implemented, deployed and acceptance-tested. A catalogue or API contract is not a completed product.
-- Owner UAT, incident/restore rehearsal, endpoint-by-endpoint authorization review, CSP/security review and explicit release approval remain required.
+## شواهد مهندسی
 
-Customer onboarding, real payments, production data collection and public release must remain disabled until the relevant gates are independently evidenced.
+- PR #78: اصلاح worker و وابستگی‌ها؛ CI روی head دقیق موفق است، اما PR ادغام نشده است.
+- PR #87: ممیزی زیرساخت و Runbook؛ CI کامل، CodeQL و lockfile validation روی head فعلی موفق‌اند؛ backup واقعی هنوز اثبات نشده است.
+- PR #89: تک‌محصولی‌کردن کاتالوگ و رابط مالک؛ تغییرات آن در مسیر اصلاح‌شده PR #90 بررسی می‌شود؛ PR #89 مستقل باز و ادغام‌نشده است.
+- PR #90: اصلاح مرز فعال VAYRO؛ باز و ادغام‌نشده. تست هدفمند محلی ۱۰/۱۰ موفق؛ VAYRO CI، CodeQL و lockfile validation روی commit کد `d4b7909cd3c9b182420e98188679e765a3e34fcc` موفق‌اند؛ head فعلی شاخه `4d66fc81710129abd8c2900a9b4a1bbd00745e10` فقط مستندات را به‌روز کرده است؛ این به معنی آمادگی production نیست.
 
-## Stack
+## فناوری
 
-- Next.js App Router, React and TypeScript
-- PostgreSQL 17 and Prisma
-- Zod input validation
-- GitHub Actions CI, CodeQL and isolated PostgreSQL integration tests
-- Android WebView wrapper with Gradle / Java 17 / Android SDK 35
-- Provider-neutral S3-compatible encrypted backup workflow
+- Next.js App Router، React و TypeScript
+- PostgreSQL 17 و Prisma
+- Zod validation
+- GitHub Actions، CodeQL و تست‌های PostgreSQL ایزوله
+- Android WebView source در وضعیت ناقص؛ APK امضاشده و تست دستگاه تأیید نشده است.
 
-## Local development
+## توسعه محلی
 
-1. Install Node.js 22 or later and PostgreSQL 17.
-2. Copy `.env.example` to `.env` and configure a private development `DATABASE_URL`.
-3. Run `npm ci`.
-4. Run `npm run db:generate`.
-5. Run `npm run dev`.
+1. Node.js 22 یا بالاتر و PostgreSQL 17 نصب کنید.
+2. `.env.example` را به `.env` کپی و یک دیتابیس توسعه خصوصی تنظیم کنید.
+3. `npm ci`
+4. `npm run db:generate`
+5. `npm run dev`
 
-## Commands
+## فرمان‌های بررسی
 
 - `npm test`
 - `npm run test:integration`
@@ -72,6 +57,7 @@ Customer onboarding, real payments, production data collection and public releas
 - `npm run typecheck`
 - `npm run build`
 - `npm run db:validate`
-- `npm run db:migrate:deploy` — only after schema reconciliation, independent backup, verified restore and an approved migration plan.
 
-Never commit secrets, production credentials, signing keys, customer data or backups.
+**هشدار:** `npm run db:migrate:deploy` فقط پس از backup مستقل، restore تأییدشده، تطبیق schema و مجوز صریح مالک قابل اجرا است.
+
+هرگز secret، کلید امضا، credential، داده مشتری یا backup را commit نکنید.

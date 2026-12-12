@@ -1,30 +1,16 @@
-export const PRODUCT_FAMILY_CATALOG = Object.freeze([
-  { key: "ARVAND", name: "ARVAND", description: "تجارت بین‌الملل، صادرات و واردات" },
-  { key: "CHARSU", name: "CHARSU", description: "بازارگاه و شبکه خریدوفروش" },
-  { key: "GANJINEH", name: "GANJINEH", description: "فروشگاه و تجارت الکترونیک" },
-  { key: "NEGAH", name: "NEGAH", description: "استودیو خلاقیت و تولید محتوا" },
-  { key: "SEPEHR", name: "SEPEHR", description: "زیرساخت ابری و خدمات فناوری" },
-  { key: "NAMA", name: "NAMA", description: "ساخت وب‌سایت و صفحات فرود" },
-  { key: "PAYAM", name: "PAYAM", description: "بازاریابی و توسعه مشتری" }
-]);
-
-export const INDEPENDENT_PRODUCT_CATALOG = Object.freeze([
-  { key: "LEADORA", name: "LEADORA", description: "توزیع، فروش و عملیات تجاری؛ با پایگاه داده و استقرار مستقل" },
-  { key: "ARIANA", name: "ARIANA", description: "حسابداری، مالی و ERP؛ مستقل از ARIA" },
-  { key: "ARIA", name: "ARIA", description: "جامعه، خدمات و بازارگاه؛ بدون حسابداری و ERP" },
-  { key: "ARMIN_MARKET", name: "ARMIN MARKET", description: "درخواست خریدار، پیشنهاد تأمین‌کننده و استعلام؛ بدون نگهداری وجوه طرفین" }
-]);
-
-// DANA is an internal VAYRO AI/orchestration capability, not a product registry entry.
-export const VAYRO_CAPABILITIES = Object.freeze([
-  { key: "DANA", name: "DANA", description: "هوش مصنوعی مرکزی و هماهنگی کنترل‌شده در مرکز فرماندهی" }
-]);
-
-// Registry membership does not imply production readiness or shared product data ownership.
+// The active repository operates one independent product: VAYRO.
+// Historical product records remain preserved in storage for audit; they are
+// not active products or dependencies of this platform catalog.
 export const PRODUCT_CATALOG = Object.freeze([
-  ...PRODUCT_FAMILY_CATALOG,
-  ...INDEPENDENT_PRODUCT_CATALOG
+  {
+    key: "VAYRO",
+    name: "VAYRO",
+    description: "پلتفرم مستقل وایرو؛ مالکیت، زیرساخت، داده و چرخه انتشار مستقل"
+  }
 ]);
+
+// No out-of-scope internal capability is exposed by the active VAYRO catalog.
+export const VAYRO_CAPABILITIES = Object.freeze([]);
 
 const PRODUCT_STATUSES = new Set(["PLANNED", "ACTIVE", "MAINTENANCE", "RETIRED"]);
 
