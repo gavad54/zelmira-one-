@@ -49,17 +49,18 @@
 | #2 | MERGED | بازنام‌گذاری تاریخی به VAYRO ادغام شده است؛ اسناد قدیمی که هنوز آن را باز می‌دانند stale هستند. |
 | #78 | OPEN / DRAFT / UNMERGED | اصلاح توقف‌پذیر Worker و وابستگی‌ها؛ CI روی head دقیق `7912540e72b2297303c080b7db80b2fe47d5796c` موفق شد. ادغام نشده است. |
 | #86 | OPEN / DRAFT / UNMERGED | سند تصمیم احیای مستقل VAYRO؛ سند تصمیم است، نه پیاده‌سازی. |
-| #87 | OPEN / DRAFT / UNMERGED | ممیزی پایه زنده و Runbook پشتیبان‌گیری؛ CI روی head دقیق شکست خورد. |
+| #87 | OPEN / DRAFT / UNMERGED | ممیزی پایه زنده و Runbook پشتیبان‌گیری؛ head دقیق `1d052475a103b470e134470281fa17895624070f`؛ VAYRO CI، CodeQL و lockfile validation همگی موفق‌اند. |
 | #89 | OPEN / DRAFT / UNMERGED | تک‌محصولی‌کردن کاتالوگ و رابط مالک؛ head دقیق `8e15da670ed60e60419f3d077e093d7d3365af8d` اجرای CI ثبت‌شده ندارد. |
-| #90 | OPEN / DRAFT / UNMERGED | اصلاح مرز فعال VAYRO و حذف قابلیت خارج از محدوده از کاتالوگ فعال؛ شامل تغییرات انباشته #78 و #89 است؛ head جاری `302eb9966ace19ec8c89f2462215a3f5f514cc4c`؛ CI دقیق همین head موفق است. |
+| #90 | OPEN / DRAFT / UNMERGED | اصلاح مرز فعال VAYRO و حذف قابلیت خارج از محدوده از کاتالوگ فعال؛ head جاری `d4b7909cd3c9b182420e98188679e765a3e34fcc`؛ VAYRO CI، CodeQL و lockfile validation روی همین head موفق‌اند. |
 
 ### جزئیات CI
 
 - PR #78، اجرای `48934099069`، job `150503125518`: تمام ۳۲ مرحله اصلی موفق شدند؛ شامل ممیزی وابستگی، تست واحد، تولید/اعتبارسنجی Prisma، نقش‌های کم‌اختیار، migration روی PostgreSQL ایزوله، پوشش RLS در CI، تست Worker/Scheduler، lint، typecheck، build، Docker و integration.
-- PR #87، اجرای `48934329263`، job `150503876959`: در مرحله `npm audit --audit-level=moderate` متوقف شد؛ گزارش همان اجرا ۲ آسیب‌پذیری، شامل ۱ High و ۱ Critical، ثبت کرد. مراحل تست، build و integration پس از آن اجرا نشدند. CodeQL آن PR موفق بود، اما این موفقیت شکست dependency audit را جبران نمی‌کند.
+- PR #87، head جاری `1d052475a103b470e134470281fa17895624070f`: VAYRO CI (`48941069994`)، CodeQL (`48941070090`) و lockfile validation (`48941070085`) موفق‌اند. اجرای قبلی `48934329263` به علت نسخه‌های آسیب‌پذیر dependency متوقف شده بود؛ پس از اصلاح manifest و lockfile، تمام مراحل CI روی head جدید تکمیل شدند.
 - PR #89: برای head دقیق آن اجرای CI تأییدشده‌ای در دسترس نبود.
-- PR #90، head دقیق فعلی `302eb9966ace19ec8c89f2462215a3f5f514cc4c`: VAYRO CI (`48937501613`)، CodeQL (`48937501736`) و lockfile validation (`48937501567`) همگی موفق شدند. job اصلی CI تمام مراحل اصلی را با صفر شکست پشت سر گذاشت؛ شامل dependency audit، unit، Prisma، نقش‌ها و migrationهای PostgreSQL ایزوله، RLS، Worker/Scheduler، lint، typecheck، production build، Docker و integration.
-- تست‌های هدفمند محلی PR #90 نیز ۱۰/۱۰ موفق شدند. این شواهد فقط همان commit و محیط CI را تأیید می‌کنند؛ DB زنده، hosting، backup/restore، UAT و آمادگی انتشار را ثابت نمی‌کنند.
+- PR #90، head دقیق فعلی `d4b7909cd3c9b182420e98188679e765a3e34fcc`: VAYRO CI (`48938249039`)، CodeQL (`48938249023`) و lockfile validation (`48938249026`) همگی موفق شدند. job اصلی CI تمام مراحل اصلی را با صفر شکست پشت سر گذاشت؛ شامل dependency audit، unit، Prisma، نقش‌ها و migrationهای PostgreSQL ایزوله، RLS، Worker/Scheduler، lint، typecheck، production build، Docker و integration.
+- PR #91، head `ef560aee00135041b35cccc7541c936afb32cffd`: VAYRO CI (`48941082996`)، CodeQL (`48941082983`) و lockfile validation (`48941083004`) موفق‌اند؛ شکست dependency audit در اجرای قبلی با اصلاح manifest و lockfile رفع شد.
+- تست‌های هدفمند محلی PR #90 نیز ۱۰/۱۰ موفق شدند. این شواهد فقط همان commitها و محیط CI را تأیید می‌کنند؛ DB زنده، hosting، backup/restore، UAT و آمادگی انتشار را ثابت نمی‌کنند.
 
 ## ۵. اصلاح واقعی انجام‌شده در این نوبت
 
@@ -72,7 +73,7 @@
 - فایل‌ها و داده‌های تاریخی خارج از محدوده حذف یا تغییر داده نشدند.
 - تست‌های هدفمند محلی: ۱۰ PASS، صفر FAIL.
 
-این تغییر در PR #90 باز و ادغام‌نشده است. CI، CodeQL و lockfile validation روی head فعلی `302eb9966ace19ec8c89f2462215a3f5f514cc4c` موفق شده‌اند؛ با این حال این شواهد فقط CI ایزوله را پوشش می‌دهند و به معنی آمادگی production یا تجاری نیستند.
+این تغییر در PR #90 باز و ادغام‌نشده است. CI، CodeQL و lockfile validation روی head فعلی `d4b7909cd3c9b182420e98188679e765a3e34fcc` موفق شده‌اند؛ با این حال این شواهد فقط CI ایزوله را پوشش می‌دهند و به معنی آمادگی production یا تجاری نیستند.
 
 ## ۶. ممیزی هسته نرم‌افزاری VAYRO
 
