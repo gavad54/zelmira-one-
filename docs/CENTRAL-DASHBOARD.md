@@ -1,14 +1,13 @@
 # VAYRO Owner Dashboard — Engineering Scope
 
 ## Current product boundary
-VAYRO is the only independently operated product in this repository. Its owner registry contains one platform record: `VAYRO`. DANA is an internal AI/orchestration capability within VAYRO and is not a separate product, license family, tenant, database, or deployment.
+VAYRO is the only independently operated product in this repository. Its owner registry contains one platform record: `VAYRO`.
 
 Historical product records and license relationships are preserved in the database for audit and recovery. They are excluded from the active VAYRO catalog view and are not deleted or rewritten by catalog initialization. Any future archival migration requires a separately reviewed, backed-up, owner-approved data change.
 
 ## Delivered in this slice
 - Owner-only dashboard at `/owner`, guarded by a verified, active OWNER session.
 - A single VAYRO platform catalog identity.
-- DANA identified as an internal VAYRO capability, not a separately licensed product.
 - Explicit, idempotent catalog initialization. Existing VAYRO status, description and URL are not overwritten.
 - Owner-only catalog read, status/destination update, and audit event in the same transaction.
 - Aggregate counts for tenants and licenses.
@@ -20,7 +19,7 @@ Historical product records and license relationships are preserved in the databa
 PLANNED, ACTIVE, MAINTENANCE and RETIRED describe the central VAYRO catalog only. ACTIVE does not assert that VAYRO is deployed, healthy, commercially enabled, security-approved or ready for customers. Production release remains governed by independent release gates.
 
 ## Deliberately not included
-Production health probes, customer billing, payment processing, tenant entitlements, support impersonation, analytics pipelines, or autonomous AI execution. Those require separate authorization tests, operational evidence and release approval.
+Production health probes, customer billing, payment processing, tenant entitlements, support impersonation, analytics pipelines, or autonomous execution. Those require separate authorization tests, operational evidence and release approval.
 
 ## Safe rollout
 1. Review the code and CI result on the draft PR.
