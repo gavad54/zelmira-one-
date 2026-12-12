@@ -6,11 +6,8 @@ export type ProductCatalogEntry = Readonly<{
 
 export const PRODUCT_CATALOG: readonly ProductCatalogEntry[];
 
-export type VayroCapability = Readonly<{
-  key: "DANA";
-  name: "DANA";
-  description: string;
-}>;
+// No internal capability is part of the active product catalog.
+export type VayroCapability = never;
 
 export const VAYRO_CAPABILITIES: readonly VayroCapability[];
 
