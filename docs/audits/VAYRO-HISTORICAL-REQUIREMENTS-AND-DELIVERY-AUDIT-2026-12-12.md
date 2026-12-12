@@ -51,14 +51,14 @@
 | #86 | OPEN / DRAFT / UNMERGED | سند تصمیم احیای مستقل VAYRO؛ سند تصمیم است، نه پیاده‌سازی. |
 | #87 | OPEN / DRAFT / UNMERGED | ممیزی پایه زنده و Runbook پشتیبان‌گیری؛ CI روی head دقیق شکست خورد. |
 | #89 | OPEN / DRAFT / UNMERGED | تک‌محصولی‌کردن کاتالوگ و رابط مالک؛ head دقیق `8e15da670ed60e60419f3d077e093d7d3365af8d` اجرای CI ثبت‌شده ندارد. |
-| #90 | OPEN / DRAFT / UNMERGED | اصلاح مرز فعال VAYRO و حذف قابلیت خارج از محدوده از کاتالوگ فعال؛ شامل تغییرات انباشته #78 و #89 است؛ head آزموده‌شده `db14b85e150e20a1afc82614ef6399ece4ad9e0d`. |
+| #90 | OPEN / DRAFT / UNMERGED | اصلاح مرز فعال VAYRO و حذف قابلیت خارج از محدوده از کاتالوگ فعال؛ شامل تغییرات انباشته #78 و #89 است؛ head جاری `302eb9966ace19ec8c89f2462215a3f5f514cc4c`؛ CI دقیق همین head موفق است. |
 
 ### جزئیات CI
 
 - PR #78، اجرای `48934099069`، job `150503125518`: تمام ۳۲ مرحله اصلی موفق شدند؛ شامل ممیزی وابستگی، تست واحد، تولید/اعتبارسنجی Prisma، نقش‌های کم‌اختیار، migration روی PostgreSQL ایزوله، پوشش RLS در CI، تست Worker/Scheduler، lint، typecheck، build، Docker و integration.
 - PR #87، اجرای `48934329263`، job `150503876959`: در مرحله `npm audit --audit-level=moderate` متوقف شد؛ گزارش همان اجرا ۲ آسیب‌پذیری، شامل ۱ High و ۱ Critical، ثبت کرد. مراحل تست، build و integration پس از آن اجرا نشدند. CodeQL آن PR موفق بود، اما این موفقیت شکست dependency audit را جبران نمی‌کند.
 - PR #89: برای head دقیق آن اجرای CI تأییدشده‌ای در دسترس نبود.
-- PR #90، head دقیق `db14b85e150e20a1afc82614ef6399ece4ad9e0d`: lockfile validation (`48936873397`) موفق، CodeQL (`48936873485`) موفق و VAYRO CI (`48936873400`) موفق شدند. job اصلی CI تمام ۳۶ مرحله را با صفر شکست پشت سر گذاشت؛ شامل dependency audit، unit، Prisma، نقش‌ها و migrationهای PostgreSQL ایزوله، RLS، Worker/Scheduler، lint، typecheck، production build، Docker و integration.
+- PR #90، head دقیق فعلی `302eb9966ace19ec8c89f2462215a3f5f514cc4c`: VAYRO CI (`48937501613`)، CodeQL (`48937501736`) و lockfile validation (`48937501567`) همگی موفق شدند. job اصلی CI تمام مراحل اصلی را با صفر شکست پشت سر گذاشت؛ شامل dependency audit، unit، Prisma، نقش‌ها و migrationهای PostgreSQL ایزوله، RLS، Worker/Scheduler، lint، typecheck، production build، Docker و integration.
 - تست‌های هدفمند محلی PR #90 نیز ۱۰/۱۰ موفق شدند. این شواهد فقط همان commit و محیط CI را تأیید می‌کنند؛ DB زنده، hosting، backup/restore، UAT و آمادگی انتشار را ثابت نمی‌کنند.
 
 ## ۵. اصلاح واقعی انجام‌شده در این نوبت
@@ -72,14 +72,14 @@
 - فایل‌ها و داده‌های تاریخی خارج از محدوده حذف یا تغییر داده نشدند.
 - تست‌های هدفمند محلی: ۱۰ PASS، صفر FAIL.
 
-این تغییر در PR #90 باز و ادغام‌نشده است. CI و CodeQL روی head آزموده‌شده `db14b85e150e20a1afc82614ef6399ece4ad9e0d` موفق شده‌اند؛ با این حال PR هنوز merge نشده و این موفقیت‌ها به معنی آمادگی production یا تجاری نیستند.
+این تغییر در PR #90 باز و ادغام‌نشده است. CI، CodeQL و lockfile validation روی head فعلی `302eb9966ace19ec8c89f2462215a3f5f514cc4c` موفق شده‌اند؛ با این حال این شواهد فقط CI ایزوله را پوشش می‌دهند و به معنی آمادگی production یا تجاری نیستند.
 
 ## ۶. ممیزی هسته نرم‌افزاری VAYRO
 
 | حوزه | وضعیت | شواهد و کار باقی‌مانده |
 |---|---|---|
 | رابط وب و داشبورد مالک | IMPLEMENTED PARTIAL | صفحات App Router، صفحه مالک و مرکز فرماندهی در مخزن وجود دارند؛ آزمون کامل موبایل، دسترس‌پذیری، UAT و اتصال همه عملیات به سرویس زنده اثبات نشده است. |
-| کاتالوگ محصول | IMPLEMENTED PARTIAL | کاتالوگ فعال به VAYRO محدود شده؛ PRهای #89/#90 ادغام نشده‌اند و CI head نهایی موجود نیست. |
+| کاتالوگ محصول | IMPLEMENTED PARTIAL | کاتالوگ فعال به VAYRO محدود شده؛ PRهای #89/#90 ادغام نشده‌اند؛ CI و CodeQL سرآیند فعلی PR #90 موفق‌اند، اما ادغام و UAT انجام نشده است. |
 | هویت و احراز هویت | IMPLEMENTED PARTIAL | کدهای Auth/session/MFA و آزمون‌های ایزوله وجود دارند؛ چرخه کامل production، تحویل ایمیل، revocation، privileged MFA و بازبینی endpointها تأیید زنده نشده است. |
 | Tenant و مجوزها | PARTIAL / BLOCKED PROD | مدل‌ها و تست‌های ایزوله وجود دارند؛ دسترسی زنده و جداسازی tenant روی DB فعال فعلاً قابل بررسی نیست. |
 | پایگاه داده و migration | BLOCKED | پروژه Supabase اکنون INACTIVE است؛ آخرین snapshot تاریخی از drift و نبود migration baseline حکایت داشت. تا Restore و مقایسه کامل، migration تولیدی ممنوع است. |
@@ -236,7 +236,7 @@
 - PR #89: https://github.com/gavad54/zelmira-one-/pull/89
 - PR #90: https://github.com/gavad54/zelmira-one-/pull/90
 - CI موفق PR #78: https://github.com/gavad54/zelmira-one-/actions/runs/48934099069
-- CI موفق PR #90: https://github.com/gavad54/zelmira-one-/actions/runs/48936873400
-- CodeQL موفق PR #90: https://github.com/gavad54/zelmira-one-/actions/runs/48936873485
-- Lockfile validation PR #90: https://github.com/gavad54/zelmira-one-/actions/runs/48936873397
+- CI موفق PR #90 روی head فعلی: https://github.com/gavad54/zelmira-one-/actions/runs/48937501613
+- CodeQL موفق PR #90 روی head فعلی: https://github.com/gavad54/zelmira-one-/actions/runs/48937501736
+- Lockfile validation PR #90 روی head فعلی: https://github.com/gavad54/zelmira-one-/actions/runs/48937501567
 - CI ناموفق PR #87: https://github.com/gavad54/zelmira-one-/actions/runs/48934329263
