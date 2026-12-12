@@ -91,7 +91,11 @@ The live open-PR listing included the following. Status is a snapshot from this 
 
 ## 7. Existing capability evidence and gaps
 
-The default-branch documentation describes a real source foundation, but it also records explicit non-completion. The following is the current evidence classification:
+The default-branch documentation describes a real source foundation, but it also records explicit non-completion. A fresh read of the default-branch lockfile found `cross-spawn@7.0.6` and nested `minimatch@11.0.5`; the latter is below the affected range of the newly observed cache-poisoning advisory, while cross-spawn is inside the command-injection affected range. The revival-decision branch used a different lockfile state and its audit reported `minimatch@11.0.8`, which is affected; the upstream advisory identifies `11.0.10` as patched. The security PR #88 targets the default-branch cross-spawn issue; the two branch baselines must not be conflated.
+
+A scheduled backup workflow run on the default branch (run `48844030527`, 2026-12-11) failed at its protected-configuration validation step before installing tools, creating a database dump, encrypting data or uploading any backup. Its log showed all required backup configuration values empty and stopped at missing `BACKUP_DATABASE_URL`. This is direct evidence that the scheduled workflow did **not** create a backup in that run. No secret values were exposed or changed.
+
+The following is the current evidence classification:
 
 | Capability | Evidence observed | Current disposition |
 |---|---|---|
