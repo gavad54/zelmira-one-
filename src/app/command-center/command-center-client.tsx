@@ -4,7 +4,7 @@ import { useCallback,useEffect,useState } from "react";
 type Product={id:string;key:string;name:string;description:string;status:string;baseUrl:string|null;licenseCount:number};
 type Metrics={totalProducts:number;totalTenants:number;activeLicenses:number;allLicenses:number};
 const areas=[
-{title:"مدیریت محصولات",desc:"وضعیت و نشانی امن یازده محصول",href:"/owner",label:"مدیریت کاتالوگ"},
+{title:"مدیریت محصولات",desc:"وضعیت و نشانی امن پلتفرم مستقل وایرو",href:"/owner",label:"مدیریت کاتالوگ"},
 {title:"مجوز و اشتراک",desc:"صدور، لغو و پیگیری مجوزهای سازمان‌ها",href:"/owner/licenses",label:"مدیریت مجوزها"},
 {title:"کاربران و سازمان‌ها",desc:"فضاهای کاری و عضویت‌ها",href:"/workspaces",label:"فضاهای کاری"},
 {title:"هوش مصنوعی DANA",desc:"دستیار و هماهنگی هوشمند در محدوده مجوزها",href:"/dana/ai-workspace",label:"ورود به دانا"},
@@ -19,7 +19,7 @@ export default function CommandCenterPage(){
  return <main className="vayro-console" dir="rtl">
  <header className="console-heading"><span className="eyebrow">VAYRO · OWNER COMMAND CENTER</span><h1>مرکز فرماندهی وایرو</h1><p>کنترل مالکانه و ممیزی‌پذیر اکوسیستم. این داشبورد فقط با نشست مالک تأییدشده و MFA قابل مشاهده است.</p></header>
  {error&&<p className="owner-error" role="alert">{error} <button onClick={()=>void load()}>تلاش دوباره</button></p>}
- <section className="command-metrics">{[["محصولات در کاتالوگ",metrics?metrics.totalProducts+" / 11":"—"],["سازمان‌ها",metrics?String(metrics.totalTenants):"—"],["مجوزهای فعال",metrics?String(metrics.activeLicenses):"—"],["کل مجوزها",metrics?String(metrics.allLicenses):"—"]].map(([label,value])=><article key={label}><span>{label}</span><strong>{loading?"…":value}</strong></article>)}</section>
+ <section className="command-metrics">{[["محصولات در کاتالوگ",metrics?metrics.totalProducts+" / 1":"—"],["سازمان‌ها",metrics?String(metrics.totalTenants):"—"],["مجوزهای فعال",metrics?String(metrics.activeLicenses):"—"],["کل مجوزها",metrics?String(metrics.allLicenses):"—"]].map(([label,value])=><article key={label}><span>{label}</span><strong>{loading?"…":value}</strong></article>)}</section>
  <section className="command-section"><div className="command-section-title"><div><span className="eyebrow">CONTROL DOMAINS</span><h2>بخش‌های مدیریتی</h2></div><span className="live-label">دسترسی مالک</span></div>
  <div className="command-grid">{areas.map((a,i)=><article className="command-card" key={a.href}><span className="command-index">{String(i+1).padStart(2,"0")}</span><h3>{a.title}</h3><p>{a.desc}</p><Link href={a.href}>{a.label} ←</Link></article>)}</div></section>
  <section className="command-section"><div className="command-section-title"><div><span className="eyebrow">PORTFOLIO STATUS</span><h2>نمای وضعیت محصولات</h2></div><Link href="/products">فهرست کامل ←</Link></div>
