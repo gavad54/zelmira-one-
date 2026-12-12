@@ -121,7 +121,7 @@
 - متغیرهای محیطی قابل مشاهده: صفر
 - دامنه Railway و دامنه سفارشی: صفر
 - volume mount در config مشاهده نشد
-- آخرین deployment: `REMOVED` در ۱۹ نوامبر ۲۰۲۶
+- وضعیت سرویس در بررسی زنده: `OFFLINE`؛ فیلد `latestDeployment`: `FAILED` در ۹ نوامبر ۲۰۲۶؛ سابقه deployment شامل یک مورد `REMOVED` نیز هست.
 - دو deployment قدیمی‌تر: `FAILED`
 
 این سرویس، میزبانی مستقل VAYRO نیست و در حال حاضر deployment فعال قابل استفاده‌ای نشان نمی‌دهد. هیچ تغییری در پروژه LEADORA یا ARIA Web انجام نشد.
