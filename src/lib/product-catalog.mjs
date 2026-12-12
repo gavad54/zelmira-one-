@@ -1,6 +1,6 @@
-// The repository now operates one independent product: VAYRO.
-// Historical product records remain in the database for audit/entitlement
-// preservation, but are no longer part of the active owner-facing catalog.
+// The active repository operates one independent product: VAYRO.
+// Historical product records remain preserved in storage for audit; they are
+// not active products or dependencies of this platform catalog.
 export const PRODUCT_CATALOG = Object.freeze([
   {
     key: "VAYRO",
@@ -9,11 +9,8 @@ export const PRODUCT_CATALOG = Object.freeze([
   }
 ]);
 
-// DANA is an internal VAYRO AI/orchestration capability, never a separate
-// product, tenant, database, license family, or deployment.
-export const VAYRO_CAPABILITIES = Object.freeze([
-  { key: "DANA", name: "DANA", description: "مرکز فرماندهی هوش مصنوعی داخلی وایرو" }
-]);
+// No out-of-scope internal capability is exposed by the active VAYRO catalog.
+export const VAYRO_CAPABILITIES = Object.freeze([]);
 
 const PRODUCT_STATUSES = new Set(["PLANNED", "ACTIVE", "MAINTENANCE", "RETIRED"]);
 
