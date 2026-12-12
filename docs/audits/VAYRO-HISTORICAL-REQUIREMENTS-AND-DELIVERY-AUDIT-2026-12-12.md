@@ -51,7 +51,7 @@
 | #86 | OPEN / DRAFT / UNMERGED | سند تصمیم احیای مستقل VAYRO؛ سند تصمیم است، نه پیاده‌سازی. |
 | #87 | OPEN / DRAFT / UNMERGED | ممیزی پایه زنده و Runbook پشتیبان‌گیری؛ head دقیق `1d052475a103b470e134470281fa17895624070f`؛ VAYRO CI، CodeQL و lockfile validation همگی موفق‌اند. |
 | #89 | OPEN / DRAFT / UNMERGED | تک‌محصولی‌کردن کاتالوگ و رابط مالک؛ head دقیق `8e15da670ed60e60419f3d077e093d7d3365af8d` اجرای CI ثبت‌شده ندارد. |
-| #90 | OPEN / DRAFT / UNMERGED | اصلاح مرز فعال VAYRO و حذف قابلیت خارج از محدوده از کاتالوگ فعال؛ head جاری `d4b7909cd3c9b182420e98188679e765a3e34fcc`؛ VAYRO CI، CodeQL و lockfile validation روی همین head موفق‌اند. |
+| #90 | OPEN / DRAFT / UNMERGED | اصلاح مرز فعال VAYRO و حذف قابلیت خارج از محدوده از کاتالوگ فعال؛ head فعلی شاخه `4d66fc81710129abd8c2900a9b4a1bbd00745e10` است؛ این head شامل commitهای مستنداتی پس از commit کد `d4b7909cd3c9b182420e98188679e765a3e34fcc` است. VAYRO CI، CodeQL و lockfile validation روی commit کد موفق شدند و فایل‌های کد برنامه در commitهای مستنداتی بعدی تغییر نکرده‌اند. |
 
 ### جزئیات CI
 
