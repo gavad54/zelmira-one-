@@ -1,18 +1,17 @@
 export interface VayroProduct {
-  name: string;
+  name: "VAYRO";
   fa: string;
   detail: string;
   tag: string;
   status: string;
-  statusClass: "planned" | "prototype";
-  href?: string;
+  statusClass: "planned";
 }
 
 export interface IndependentProduct {
-  name: "LEADORA" | "ARIANA" | "ARIA" | "ARMIN MARKET";
+  name: string;
   detail: string;
   status: string;
-  statusClass: "blocked";
+  statusClass: string;
 }
 
 export interface VayroCapability {
@@ -26,4 +25,4 @@ export interface VayroCapability {
 export const VAYRO_PRODUCTS: readonly VayroProduct[];
 export const INDEPENDENT_PRODUCTS: readonly IndependentProduct[];
 export const VAYRO_CAPABILITIES: readonly VayroCapability[];
-export const ALL_PRODUCTS: readonly (VayroProduct | IndependentProduct)[];
+export const ALL_PRODUCTS: readonly VayroProduct[];

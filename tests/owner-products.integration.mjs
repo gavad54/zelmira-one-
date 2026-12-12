@@ -41,7 +41,7 @@ after(() => {
   if (server && server.exitCode === null) server.kill("SIGTERM");
 });
 
-test("owner product configuration writes are rate limited without weakening authorization or origin checks", async () => {
+test("owner product configuration is VAYRO-only, preserves legacy rows, and enforces write throttling", async () => {
   const db = new PrismaClient();
   const suffix = randomUUID();
   const token = randomBytes(32).toString("hex");
@@ -65,8 +65,8 @@ test("owner product configuration writes are rate limited without weakening auth
     userId = user.id;
     actualRateLimitKey = createHash("sha256").update("owner-products-update:" + userId).digest("hex");
 
-    // Preserve a pre-existing DANA row as legacy metadata while excluding it from
-    // the independent product portfolio. Do not delete or rewrite this record.
+    // Preserve a legacy DANA row as historical metadata. The active platform
+    // catalog must not expose it as a separately operated product.
     const existingDana = await db.product.findUnique({ where: { key: "DANA" }, select: { id: true } });
     if (!existingDana) {
       const legacyDana = await db.product.create({
@@ -105,8 +105,8 @@ test("owner product configuration writes are rate limited without weakening auth
       headers,
       body: JSON.stringify({ action: "initialize_catalog" })
     });
-    assert.equal(initialized.status, 201, "an MFA-authenticated platform owner can initialize the complete product registry");
-    assert.deepEqual(await initialized.json(), { initialized: 11 });
+    assert.equal(initialized.status, 201, "an MFA-authenticated platform owner can initialize the VAYRO catalog");
+    assert.deepEqual(await initialized.json(), { initialized: 1 });
 
     const initializedAgain = await fetch(`${origin}/api/owner/products`, {
       method: "POST",
@@ -114,22 +114,20 @@ test("owner product configuration writes are rate limited without weakening auth
       body: JSON.stringify({ action: "initialize_catalog" })
     });
     assert.equal(initializedAgain.status, 201, "catalog initialization remains safely repeatable");
-    assert.deepEqual(await initializedAgain.json(), { initialized: 11 });
+    assert.deepEqual(await initializedAgain.json(), { initialized: 1 });
 
-    const catalog = await db.product.findMany({
-      where: { key: { in: ["ARVAND", "CHARSU", "GANJINEH", "NEGAH", "SEPEHR", "NAMA", "PAYAM", "LEADORA", "ARIANA", "ARIA", "ARMIN_MARKET"] } },
-      select: { key: true, status: true }
-    });
-    assert.equal(catalog.length, 11, "the owner operation persists exactly the eleven approved products");
-    assert.ok(catalog.every(item => item.status === ProductStatus.PLANNED), "catalog registration must not falsely mark incomplete apps as active");
+    const vayro = await db.product.findUnique({ where: { key: "VAYRO" } });
+    assert.ok(vayro, "the owner operation persists the VAYRO platform record");
+    assert.equal(vayro.status, ProductStatus.PLANNED, "catalog registration must not falsely mark VAYRO as active");
     assert.ok(await db.product.findUnique({ where: { key: "DANA" } }), "the legacy DANA record must be preserved rather than deleted");
 
     const portfolioResponse = await fetch(`${origin}/api/owner/products`, { headers });
     assert.equal(portfolioResponse.status, 200);
     const portfolio = await portfolioResponse.json();
-    assert.equal(portfolio.products.length, 11, "the owner portfolio must expose exactly eleven products");
+    assert.equal(portfolio.products.length, 1, "the owner portfolio must expose exactly one independent product");
+    assert.equal(portfolio.products[0].key, "VAYRO");
+    assert.equal(portfolio.products[0].status, ProductStatus.PLANNED);
     assert.ok(!portfolio.products.some(item => item.key === "DANA"), "DANA must not be exposed as an independent product");
-    assert.ok(portfolio.products.some(item => item.key === "ARMIN_MARKET"), "ARMIN MARKET must appear in the independent product portfolio");
 
     const crossOrigin = await fetch(`${origin}/api/owner/products`, {
       method: "PATCH",

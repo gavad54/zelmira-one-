@@ -2,30 +2,19 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   PRODUCT_CATALOG,
-  PRODUCT_FAMILY_CATALOG,
-  INDEPENDENT_PRODUCT_CATALOG,
   VAYRO_CAPABILITIES,
   validateProductConfiguration
 } from "../src/lib/product-catalog.mjs";
 
-test("the mother-platform registry contains seven platform-family and four independent products", () => {
-  assert.deepEqual(PRODUCT_FAMILY_CATALOG.map(product => product.key), [
-    "ARVAND", "CHARSU", "GANJINEH", "NEGAH", "SEPEHR", "NAMA", "PAYAM"
-  ]);
-  assert.deepEqual(INDEPENDENT_PRODUCT_CATALOG.map(product => product.key), [
-    "LEADORA", "ARIANA", "ARIA", "ARMIN_MARKET"
-  ]);
-  assert.equal(PRODUCT_CATALOG.length, 11);
-  assert.deepEqual(PRODUCT_CATALOG.map(product => product.key), [
-    "ARVAND", "CHARSU", "GANJINEH", "NEGAH", "SEPEHR", "NAMA", "PAYAM",
-    "LEADORA", "ARIANA", "ARIA", "ARMIN_MARKET"
-  ]);
-  assert.equal(new Set(PRODUCT_CATALOG.map(product => product.key)).size, 11);
-  assert.ok(PRODUCT_CATALOG.every(product => product.name && product.description));
-  assert.equal(VAYRO_CAPABILITIES.length, 1);
-  assert.equal(VAYRO_CAPABILITIES[0].key, "DANA");
-  assert.match(PRODUCT_CATALOG.find(product => product.key === "ARIA").description, /بدون حسابداری و ERP/);
-  assert.match(PRODUCT_CATALOG.find(product => product.key === "ARIANA").description, /مستقل از ARIA/);
+test("the active VAYRO platform catalog contains only VAYRO", () => {
+  assert.deepEqual(PRODUCT_CATALOG.map(product => product.key), ["VAYRO"]);
+  assert.equal(PRODUCT_CATALOG.length, 1);
+  assert.equal(PRODUCT_CATALOG[0].name, "VAYRO");
+  assert.match(PRODUCT_CATALOG[0].description, /پلتفرم مستقل/);
+});
+
+test("DANA remains an internal VAYRO capability, not a separately licensed product", () => {
+  assert.deepEqual(VAYRO_CAPABILITIES.map(capability => capability.key), ["DANA"]);
 });
 
 test("a product cannot be marked active without a secure HTTPS destination", () => {
