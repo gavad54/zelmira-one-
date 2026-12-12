@@ -21,7 +21,7 @@
 | #86 | OPEN / DRAFT | Owner decision record only; not implementation. |
 | #87 | OPEN / DRAFT | Head `bcd9a3926357426d0c669e3d8a31885f9263f1c8`; CI failed dependency audit: 1 High and 1 Critical. |
 | #89 | OPEN / DRAFT | Head `8e15da670ed60e60419f3d077e093d7d3365af8d`; no exact-head CI evidence. |
-| #90 | OPEN / DRAFT | Current VAYRO-only active-boundary correction. Local focused tests 10/10 pass; no exact-head GitHub Actions evidence. Includes prerequisite changes and remains unmerged. |
+| #90 | OPEN / DRAFT | Head tested: `db14b85e150e20a1afc82614ef6399ece4ad9e0d`; CI run `48936873400` passed all 36 steps, CodeQL `48936873485` passed, lockfile validation `48936873397` passed. Local focused tests 10/10 pass. PR remains unmerged; isolated CI does not prove production readiness. |
 
 CI on a disposable PostgreSQL instance proves only the tested commit and isolated environment. It does not prove live database readiness, production deployment, or release acceptance.
 
