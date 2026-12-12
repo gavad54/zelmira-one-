@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
+import "../prompt-studio/prompt-studio.css";
 
 type TenantOption = { id: string; name: string };
 type Conversation = { id: string; title: string | null; updatedAt: string };
