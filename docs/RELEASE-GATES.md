@@ -44,7 +44,7 @@ Database tables, migrations, RLS, roles and grants could not be re-audited while
 - Visible projects: `ARIA Web`, `LEADORA`.
 - No independent VAYRO project exists in the visible project list.
 - A legacy VAYRO service is located inside LEADORA, branch `security/mfa-session-endpoint-gates`, commit `47792d4a891795d60a4b65c11c4a4ffb8cab2f74`.
-- That service has no visible environment variables, domains or volume mount; latest deployment is `REMOVED`.
+- That service is `OFFLINE`; its `latestDeployment` field is `FAILED`. Deployment history also contains a `REMOVED` deployment. No environment variables, domains or volume mount are configured for the VAYRO service.
 
 This is not independent hosting and is not an active VAYRO deployment. Do not reuse or alter another product's resources.
 
