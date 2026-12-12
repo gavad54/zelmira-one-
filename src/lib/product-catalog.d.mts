@@ -1,10 +1,18 @@
 export type ProductCatalogEntry = Readonly<{
-  key: string;
-  name: string;
+  key: "VAYRO";
+  name: "VAYRO";
   description: string;
 }>;
 
 export const PRODUCT_CATALOG: readonly ProductCatalogEntry[];
+
+export type VayroCapability = Readonly<{
+  key: "DANA";
+  name: "DANA";
+  description: string;
+}>;
+
+export const VAYRO_CAPABILITIES: readonly VayroCapability[];
 
 export type ProductConfigurationResult =
   | { valid: true }
