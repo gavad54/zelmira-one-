@@ -14,14 +14,16 @@
 
 ## 2. Exact repository evidence
 
-| PR | State | Evidence |
+| PR | State at 2026-12-12 | Exact evidence |
 |---|---|---|
-| #2 | MERGED | Rebrand historical PR merged; old notes calling it open are stale. |
-| #78 | OPEN / DRAFT | Head `7912540e72b2297303c080b7db80b2fe47d5796c`; CI run `48934099069` passed all primary steps. Not merged. |
+| #78 | OPEN / DRAFT; not merged | Head `7912540e72b2297303c080b7db80b2fe47d5796c`. VAYRO CI run `48934099069`: all 36 steps succeeded, including dependency audit, unit tests, isolated PostgreSQL migration/RLS/role/tenant-isolation checks, lint, typecheck, production build, Docker build and PostgreSQL/HTTP integration tests. CodeQL `48934099040` and lockfile validation `48934099013` also succeeded. |
 | #86 | OPEN / DRAFT | Owner decision record only; not implementation. |
-| #87 | OPEN / DRAFT | Head `bcd9a3926357426d0c669e3d8a31885f9263f1c8`; CI failed dependency audit: 1 High and 1 Critical. |
-| #89 | OPEN / DRAFT | Head `8e15da670ed60e60419f3d077e093d7d3365af8d`; no exact-head CI evidence. |
-| #90 | OPEN / DRAFT | Head tested: `db14b85e150e20a1afc82614ef6399ece4ad9e0d`; CI run `48936873400` passed all 36 steps, CodeQL `48936873485` passed, lockfile validation `48936873397` passed. Local focused tests 10/10 pass. PR remains unmerged; isolated CI does not prove production readiness. |
+| #87 | OPEN / DRAFT; not merged | Head `bcd9a3926357426d0c669e3d8a31885f9263f1c8`. CI run `48934329263` failed at the enforced dependency audit. Unit, Prisma, PostgreSQL/RLS, lint, typecheck, build and integration steps were skipped. CodeQL `48934329252` succeeded. |
+| #89 | OPEN / DRAFT; not merged | Head `8e15da670ed60e60419f3d077e093d7d3365af8d`. No workflow run was returned for this exact head at the time of this review; do not claim CI validation. |
+| #90 | OPEN / DRAFT; not merged | Current head `0204a126eb2bce847ec3b838a56dca586cf0df73`. VAYRO CI run `48937197529` was queued/in progress when checked; CodeQL `48937197484` was pending and lockfile validation `48937197489` was queued. The older successful run `48936873400` belongs to a different head and is not evidence for the current head. |
+| #91 | OPEN / DRAFT; not merged | Head `af2728bd23a027e54ef2560e898ce36656ad2ecc`. CI run `48937097024` failed at dependency audit; all later test/build stages were skipped. CodeQL `48937097000` succeeded. |
+
+The #78 result is a full green CI run on that exact PR head and isolated CI environment. It does not automatically validate other branches, prove production infrastructure readiness, or authorize merge. The #87 and #91 failures are consistent with their base branch still carrying the vulnerable dependency baseline; the patched dependency changes remain unmerged in #78. Re-run dependent PRs against the approved patched base before treating their CI as green.
 
 CI on a disposable PostgreSQL instance proves only the tested commit and isolated environment. It does not prove live database readiness, production deployment, or release acceptance.
 
