@@ -1,3 +1,10 @@
+> **CURRENT OWNER DECISION — 2026-12-12 (supersedes historical product-family sections below)**  
+> The active scope of this repository is one independent product: **VAYRO**. Historical multi-product and orchestration designs below are retained for audit/history only; they are not current active products or dependencies. Do not develop or expose out-of-scope capabilities in the active VAYRO catalog. Do not delete historical code/data without explicit approval. VAYRO must own its database, identity/session, authorization, secrets, hosting, storage, operations and release lifecycle independently.  
+>  
+> Current operational evidence: VAYRO-CORE Supabase project is INACTIVE; no independent VAYRO Railway project is visible; the legacy VAYRO service inside LEADORA has no domains/variables/volume and its latest deployment is REMOVED. VAYRO is not operational or commercialized. See [the 2026-12-12 audit](audits/VAYRO-HISTORICAL-REQUIREMENTS-AND-DELIVERY-AUDIT-2026-12-12.md) and [current release gates](RELEASE-GATES.md).  
+>  
+> Historical content in this file must not override this addendum.
+
 # VAYRO Architecture — Verified Development Baseline
 
 **Reviewed:** 2026-11-26  
