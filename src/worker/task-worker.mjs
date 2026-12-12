@@ -1,8 +1,8 @@
 import { createHash, randomUUID } from "node:crypto";
+import { sleepAbortable } from "../lib/sleep-abortable.mjs";
 import { redactErrorMessage } from "../lib/redact-error-message.mjs";
 import { assertAgentCanHandle, assertAgentCanReview, evaluateTaskResult } from "../engine/agent-registry.mjs";
 
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const MAX_RESULT_BYTES = 65_536;
 const WORKER_ID = process.env.TASK_WORKER_ID ?? `vayro-worker-${randomUUID()}`;
 const LEASE_SECONDS = Number(process.env.TASK_WORKER_LEASE_SECONDS ?? 60);
@@ -238,10 +238,10 @@ async function main() {
         `;
         backoff = POLL_MS;
         if (rows[0]) await executeTask(db, rows[0], shutdown.signal);
-        else await sleep(POLL_MS);
+        else await sleepAbortable(POLL_MS, shutdown.signal);
       } catch (error) {
         console.error(JSON.stringify({ event: "worker_loop_error", code: safeFailure(error).code, retryInMs: backoff }));
-        await sleep(backoff);
+        await sleepAbortable(backoff, shutdown.signal);
         backoff = Math.min(30_000, backoff * 2);
       }
     }
