@@ -11,10 +11,7 @@ test("the active VAYRO platform catalog contains only VAYRO", () => {
   assert.equal(PRODUCT_CATALOG.length, 1);
   assert.equal(PRODUCT_CATALOG[0].name, "VAYRO");
   assert.match(PRODUCT_CATALOG[0].description, /پلتفرم مستقل/);
-});
-
-test("DANA remains an internal VAYRO capability, not a separately licensed product", () => {
-  assert.deepEqual(VAYRO_CAPABILITIES.map(capability => capability.key), ["DANA"]);
+  assert.deepEqual(VAYRO_CAPABILITIES, []);
 });
 
 test("a product cannot be marked active without a secure HTTPS destination", () => {
